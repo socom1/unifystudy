@@ -1,3 +1,5 @@
+@use "../../styles/shared" as *;
+
 .chat-layout {
   display: flex;
   height: 100%;
@@ -10,7 +12,7 @@
   // Sidebar Styles
   .chat-sidebar {
     width: 260px;
-    background-color: var(--bg-2);
+    background-color: var(--bg-1);
     border-right: 1px solid var(--glass-border);
     display: flex;
     flex-direction: column;
@@ -32,7 +34,7 @@
         flex: 1;
         display: flex;
         align-items: center;
-        background: var(--bg-3);
+        background: var(--bg-1);
         border: 1px solid var(--glass-border);
         border-radius: 6px;
         padding: 4px 8px;
@@ -156,23 +158,25 @@
         height: 10px;
         border-radius: 50%;
         background: var(--color-muted);
-        transition: background 0.2s, box-shadow 0.2s;
+        transition:
+          background 0.2s,
+          box-shadow 0.2s;
 
         &.online {
           background: #238636;
           box-shadow: 0 0 5px rgba(35, 134, 54, 0.5);
         }
-        
+
         &.dnd {
           background: #ef4444;
           box-shadow: 0 0 5px rgba(239, 68, 68, 0.5);
         }
-        
+
         &.idle {
           background: #f59e0b;
           box-shadow: 0 0 5px rgba(245, 158, 11, 0.5);
         }
-        
+
         &.offline {
           background: #6b7280;
           box-shadow: none;
@@ -213,7 +217,7 @@
     flex: 1;
     display: flex;
     flex-direction: column;
-    background-color: var(--bg-2);
+    background-color: var(--bg-1);
     position: relative;
     min-width: 0; // Prevent flex overflow
     height: 100%; // Ensure it fills container
@@ -306,15 +310,11 @@
     .messages-area {
       flex: 1;
       overflow-y: hidden;
-      /* Let Virtuoso handle scrolling */
-      /* padding: 20px; REMOVED to put scrollbar on edge */
       display: flex;
       flex-direction: column;
-      /* gap: 16px; REMOVED - doesn't work with Virtuoso wrapper */
-      background: var(--bg-2);
+      background: var(--bg-1);
       position: relative;
       overscroll-behavior: none; // Disable rubber banding
-      /* Ensure it contains the absolute children */
 
       /* Custom Scrollbar */
       &::-webkit-scrollbar {
@@ -378,16 +378,16 @@
         padding: 0 20px;
         margin-bottom: 32px; /* More space between different users */
         box-sizing: border-box;
-        
+
         /* Grouped message styling - consecutive messages from same user */
         &.grouped {
           margin-bottom: 12px; /* Increased spacing for grouped messages */
           margin-top: 4px;
-          
+
           .message-avatar {
             visibility: hidden; /* Keep layout but hide avatar */
           }
-          
+
           .message-sender {
             display: none; /* Hide name/time for grouped messages */
           }
@@ -505,7 +505,7 @@
             position: relative;
             box-shadow: 0 2px 4px rgba(0, 0, 0, 0.15); /* More depth */
             transition: box-shadow 0.2s ease;
-            
+
             /* Add subtle hover effect for interactivity */
             &:hover {
               box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
@@ -621,7 +621,6 @@
       }
 
       @keyframes bounce {
-
         0%,
         80%,
         100% {
@@ -694,7 +693,7 @@
         display: flex;
         align-items: center;
         gap: 12px;
-        background: var(--bg-2);
+        background: var(--bg-1);
         border: 1px solid var(--glass-border);
         border-radius: 8px;
         padding: 8px 12px;
@@ -799,8 +798,6 @@
   }
 }
 
-
-
 // Mobile Responsive
 @media (max-width: 1082px) {
   .chat-layout {
@@ -837,7 +834,6 @@
     }
 
     .chat-main {
-
       .chat-header {
         .mobile-menu-btn {
           display: flex !important; // Force display
@@ -854,7 +850,7 @@
           transition: color 0.2s;
 
           &:hover {
-             color: var(--color-text);
+            color: var(--color-text);
           }
         }
       }
@@ -893,7 +889,9 @@
   }
 
   .message-bubble {
-    transition: transform 0.2s, box-shadow 0.2s;
+    transition:
+      transform 0.2s,
+      box-shadow 0.2s;
   }
 }
 
@@ -1107,7 +1105,7 @@
 
   &:hover {
     background: rgba(255, 255, 255, 0.05);
-    
+
     .dropdown-arrow {
       opacity: 1;
       transform: translateY(2px);
@@ -1125,10 +1123,22 @@
     flex-shrink: 0;
     transition: all 0.2s ease;
 
-    &.online { color: #39d353; background: rgba(57, 211, 83, 0.1); }
-    &.dnd { color: #ff5252; background: rgba(255, 82, 82, 0.1); }
-    &.idle { color: #fb8c00; background: rgba(251, 140, 0, 0.1); }
-    &.offline { color: #8b949e; background: rgba(139, 148, 158, 0.1); }
+    &.online {
+      color: #39d353;
+      background: rgba(57, 211, 83, 0.1);
+    }
+    &.dnd {
+      color: #ff5252;
+      background: rgba(255, 82, 82, 0.1);
+    }
+    &.idle {
+      color: #fb8c00;
+      background: rgba(251, 140, 0, 0.1);
+    }
+    &.offline {
+      color: #8b949e;
+      background: rgba(139, 148, 158, 0.1);
+    }
   }
 
   .user-info {
@@ -1158,7 +1168,7 @@
     color: #8b949e;
     opacity: 0.5;
     transition: all 0.2s ease;
-    
+
     &.open {
       transform: rotate(180deg);
       opacity: 1;
@@ -1197,13 +1207,15 @@
 
       &.active {
         background: rgba(255, 255, 255, 0.05);
-        .icon { opacity: 1; }
+        .icon {
+          opacity: 1;
+        }
       }
 
       &:hover {
         background: #39d353;
         color: white;
-        
+
         .icon {
           opacity: 1;
           color: white !important; // Override specific colors on hover for uniformity
@@ -1211,10 +1223,18 @@
       }
 
       // Specific icon colors when not hovered
-      .icon.online { color: #39d353; }
-      .icon.dnd { color: #ff5252; }
-      .icon.idle { color: #fb8c00; }
-      .icon.offline { color: #8b949e; }
+      .icon.online {
+        color: #39d353;
+      }
+      .icon.dnd {
+        color: #ff5252;
+      }
+      .icon.idle {
+        color: #fb8c00;
+      }
+      .icon.offline {
+        color: #8b949e;
+      }
     }
   }
 }
@@ -1230,7 +1250,7 @@
   background-color: var(--bg-2, #161b22);
   border: 1px solid var(--glass-border);
   border-radius: 12px;
-  box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
   display: flex;
   flex-direction: column;
   overflow: hidden;
@@ -1256,8 +1276,8 @@
   }
 
   .create-channel-input {
-      padding: 1rem;
-      border-bottom: 1px solid var(--glass-border);
+    padding: 1rem;
+    border-bottom: 1px solid var(--glass-border);
   }
 
   .user-item {
@@ -1278,19 +1298,19 @@
 
     /* Avatar Wrapper */
     .picker-avatar {
-        margin-right: 16px;
-        position: relative;
-        
-        /* The "Bar" separator requested by user */
-        &::after {
-            content: '';
-            position: absolute;
-            right: -8px;
-            top: 10%;
-            height: 80%;
-            width: 1px;
-            background: var(--glass-border);
-        }
+      margin-right: 16px;
+      position: relative;
+
+      /* The "Bar" separator requested by user */
+      &::after {
+        content: "";
+        position: absolute;
+        right: -8px;
+        top: 10%;
+        height: 80%;
+        width: 1px;
+        background: var(--glass-border);
+      }
     }
 
     span {
@@ -1302,17 +1322,17 @@
 
 /* Modal Overlay helper if not present */
 .modal-overlay {
-    position: fixed;
-    top: 0;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    background: rgba(0,0,0,0.7);
-    backdrop-filter: blur(4px);
-    z-index: 1000;
-    display: flex;
-    align-items: center;
-    justify-content: center;
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.7);
+  backdrop-filter: blur(4px);
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 // University section enhancements
@@ -1322,7 +1342,11 @@
 
 .university-section-header:hover {
   border-color: rgba(59, 130, 246, 0.35) !important;
-  background: linear-gradient(135deg, rgba(59, 130, 246, 0.2) 0%, rgba(59, 130, 246, 0.08) 100%) !important;
+  background: linear-gradient(
+    135deg,
+    rgba(59, 130, 246, 0.2) 0%,
+    rgba(59, 130, 246, 0.08) 100%
+  ) !important;
 }
 
 // Mobile Responsive Styles
@@ -1337,7 +1361,7 @@
       width: 100vw;
       transform: translateX(-100%);
       z-index: 1000;
-      
+
       &.open {
         transform: translateX(0);
       }
@@ -1375,7 +1399,7 @@
           flex: 1;
           height: auto; // Let flex handle height
           min-height: 0; // Important for flex scrolling
-          
+
           .message-row {
             padding: 0 12px;
             max-width: 90%;

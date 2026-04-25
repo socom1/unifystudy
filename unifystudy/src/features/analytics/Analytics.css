@@ -1,4 +1,159 @@
-/* Analytics.scss */
+/* src/styles/_shared.scss */
+/* --- Glassmorphism Utils --- */
+.glass-panel {
+  background: var(--glass-bg);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-shadow);
+}
+
+/* --- Reusable Modal Styles --- */
+.modal-backdrop {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(4px);
+  z-index: 2000; /* High z-index to cover everything */
+}
+
+.modal-container {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: var(--glass-bg, rgba(22, 24, 27, 0.7));
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--glass-border, rgba(255, 255, 255, 0.1));
+  padding: 2rem;
+  border-radius: 16px;
+  width: 90%;
+  max-width: 500px;
+  z-index: 2001; /* Higher than backdrop */
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6);
+  color: var(--color-text, #fff);
+  max-height: 90vh;
+  overflow-y: auto;
+}
+.modal-container .modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.5rem;
+}
+.modal-container .modal-header h3 {
+  margin: 0;
+  font-size: 1.3rem;
+  font-weight: 600;
+  color: var(--color-text, #fff);
+}
+.modal-container .modal-header .close-btn {
+  background: transparent;
+  border: none;
+  color: var(--color-muted);
+  cursor: pointer;
+  padding: 0.4rem;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s;
+}
+.modal-container .modal-header .close-btn:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: var(--color-text);
+}
+.modal-container .modal-body {
+  margin-bottom: 2rem;
+}
+.modal-container .modal-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 1rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--glass-border);
+}
+.modal-container .modal-footer button {
+  padding: 0.6rem 1.2rem;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+  border: none;
+  transition: all 0.2s;
+}
+.modal-container .modal-footer button.btn-secondary {
+  background: transparent;
+  color: var(--color-muted);
+}
+.modal-container .modal-footer button.btn-secondary:hover {
+  color: var(--color-text);
+  background: rgba(255, 255, 255, 0.05);
+}
+.modal-container .modal-footer button.btn-primary {
+  background: var(--color-primary);
+  color: var(--bg-1, #000);
+}
+.modal-container .modal-footer button.btn-primary:hover {
+  opacity: 0.9;
+}
+.modal-container .modal-footer button.btn-danger {
+  background: #ff4d4d;
+  color: #fff;
+}
+.modal-container .modal-footer button.btn-danger:hover {
+  background: #e04343;
+}
+
+/* --- Common Form Styles --- */
+.form-group {
+  margin-bottom: 1.25rem;
+}
+.form-group label {
+  display: block;
+  margin-bottom: 0.5rem;
+  color: var(--color-muted);
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+.form-group input, .form-group textarea, .form-group select {
+  width: 100%;
+  background: var(--bg-1);
+  border: 1px solid var(--glass-border);
+  padding: 0.8rem;
+  border-radius: 8px;
+  color: var(--color-text);
+  font-family: inherit;
+  font-size: 0.95rem;
+  transition: border-color 0.2s;
+}
+.form-group input:focus, .form-group textarea:focus, .form-group select:focus {
+  outline: none;
+  border-color: var(--color-primary);
+}
+.form-group input, .form-group textarea, .form-group select {
+  /* Remove browser default styles */
+}
+.form-group input:disabled, .form-group textarea:disabled, .form-group select:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+.form-group textarea {
+  resize: vertical;
+  min-height: 100px;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
 .analytics-root {
   display: flex;
   flex-direction: column;
@@ -9,7 +164,6 @@
   color: var(--color-text);
   overflow-y: auto;
   overflow-x: hidden;
-  /* Grid Layout */
 }
 @media (max-width: 1082px) {
   .analytics-root {
@@ -57,27 +211,31 @@
 .analytics-root .analytics-header .period-selector button:hover:not(.active) {
   background: var(--bg-hover);
 }
+.analytics-root {
+  /* Grid Layout */
+}
 .analytics-root .analytics-grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
   grid-template-rows: auto auto;
   gap: 1.5rem;
   padding-bottom: 2rem;
-  /* Cards */
 }
 @media (max-width: 1000px) {
   .analytics-root .analytics-grid {
     grid-template-columns: 1fr;
   }
 }
+.analytics-root .analytics-grid {
+  /* Cards */
+}
 .analytics-root .analytics-grid .chart-card {
-  background: var(--bg-2);
+  background: var(--bg-1, brighten(10%));
   border: 1px solid var(--glass-border);
   border-radius: 16px;
   padding: 1.5rem;
   display: flex;
   flex-direction: column;
-  /* Stats Row inside card */
 }
 .analytics-root .analytics-grid .chart-card.full-width {
   grid-column: 1/-1;
@@ -93,6 +251,9 @@
 .analytics-root .analytics-grid .chart-card .chart-container {
   width: 100%;
   height: 300px;
+}
+.analytics-root .analytics-grid .chart-card {
+  /* Stats Row inside card */
 }
 .analytics-root .analytics-grid .chart-card .stats-summary {
   display: flex;

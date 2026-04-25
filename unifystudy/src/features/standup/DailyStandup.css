@@ -5,9 +5,9 @@
   width: 100vw;
   height: 100vh;
   background: rgba(0, 0, 0, 0.85);
+  backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
-          backdrop-filter: blur(12px);
-  z-index: 10000;
+  z-index: 2147483647; /* Max integer to cover sidebar */
   display: flex;
   align-items: center;
   justify-content: center;
@@ -27,7 +27,6 @@
   flex-direction: column;
   max-height: 85vh;
   animation: fadeScale 0.4s cubic-bezier(0.16, 1, 0.3, 1);
-  /* Late Night Specifics */
 }
 .daily-standup-overlay .standup-card.late-night-mode {
   border-color: #4a4a5a;
@@ -122,7 +121,6 @@
   gap: 15px;
   transition: all 0.2s;
   position: relative;
-  /* Show actions persistent if pinned */
 }
 .daily-standup-overlay .standup-card .rundown-conatiner .rundown-section .rundown-item:hover {
   background: #252527;
@@ -196,6 +194,9 @@
 .daily-standup-overlay .standup-card .rundown-conatiner .rundown-section .rundown-item .item-actions .focus-btn:hover {
   background: #4caf50;
   color: white;
+}
+.daily-standup-overlay .standup-card .rundown-conatiner .rundown-section .rundown-item {
+  /* Show actions persistent if pinned */
 }
 .daily-standup-overlay .standup-card .rundown-conatiner .rundown-section .rundown-item.pinned-focus .item-actions {
   opacity: 1;
@@ -338,6 +339,9 @@
   color: #888;
   margin: 0;
   font-size: 15px;
+}
+.daily-standup-overlay .standup-card {
+  /* Late Night Specifics */
 }
 .daily-standup-overlay .standup-card .late-night-content {
   padding: 0 40px 20px;

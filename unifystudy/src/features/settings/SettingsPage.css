@@ -253,8 +253,7 @@
   border-top: none;
   display: flex;
   z-index: 100;
-  -webkit-backdrop-filter: none;
-          backdrop-filter: none;
+  backdrop-filter: none;
   width: 100%;
   max-width: 1200px;
   /* Constrain to container width */
@@ -299,8 +298,7 @@
     width: 100%;
     max-width: none;
     background: rgba(var(--bg-1-rgb, 10, 14, 18), 0.95);
-    -webkit-backdrop-filter: blur(10px);
-            backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
     border-top: 1px solid var(--glass-border);
     padding: 1rem;
     justify-content: center;

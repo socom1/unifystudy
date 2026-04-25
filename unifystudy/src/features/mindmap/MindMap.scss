@@ -1,6 +1,4 @@
-// MindMap.scss
-
-// MindMap.scss
+@use "../../styles/shared" as *;
 
 // Variables - using CSS custom properties for theming
 $bg-dark: var(--bg-1, #121212);
@@ -13,13 +11,25 @@ $radius: 12px;
 
 // Animations
 @keyframes fadeIn {
-  from { opacity: 0; transform: translateY(10px); }
-  to { opacity: 1; transform: translateY(0); }
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 @keyframes popIn {
-  0% { transform: scale(0.8); opacity: 0; }
-  100% { transform: scale(1); opacity: 1; }
+  0% {
+    transform: scale(0.8);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
 }
 
 .mm-app {
@@ -28,16 +38,16 @@ $radius: 12px;
   height: 100vh;
   padding-top: 100px;
   box-sizing: border-box;
-  background-color: var(--bg-1, #121212);
+  background-color: var(--bg-1);
   color: $text-main;
-  font-family: 'Inter', sans-serif;
+  font-family: "Inter", sans-serif;
   overflow: hidden;
 }
 
 // Sidebar
 .mm-sidebar {
   width: 260px;
-  background: var(--bg-2, rgba(0, 0, 0, 0.2));
+  background: var(--bg-1);
   border-right: 1px solid $glass-border;
   display: flex;
   flex-direction: column;
@@ -90,7 +100,7 @@ $radius: 12px;
         align-items: center;
         justify-content: space-between;
         gap: 8px;
-        
+
         .mm-folder-name {
           background: none;
           border: none;
@@ -101,12 +111,12 @@ $radius: 12px;
           text-align: left;
           flex: 1;
           padding: 4px 0;
-          
+
           &:hover {
             color: $text-main;
           }
         }
-        
+
         .mm-folder-delete {
           background: none;
           border: none;
@@ -119,7 +129,7 @@ $radius: 12px;
           justify-content: center;
           transition: all 0.2s;
           opacity: 0.6;
-          
+
           &:hover {
             background: rgba(239, 68, 68, 0.1);
             color: #ef4444;
@@ -183,21 +193,21 @@ $radius: 12px;
               font-size: 0.7rem;
               padding: 2px 4px;
               border-radius: 3px;
-              background: rgba(0,0,0,0.3);
+              background: rgba(0, 0, 0, 0.3);
               color: $text-muted;
               flex: unset;
 
               &:hover {
                 color: $text-main;
-                background: rgba(255,255,255,0.1);
+                background: rgba(255, 255, 255, 0.1);
               }
             }
           }
         }
-        
+
         .mm-empty {
           font-size: 0.8rem;
-          color: rgba(255,255,255,0.3);
+          color: rgba(255, 255, 255, 0.3);
           padding: 4px 8px;
         }
       }
@@ -209,7 +219,7 @@ $radius: 12px;
     padding-top: 12px;
     border-top: 1px solid $glass-border;
     font-size: 0.75rem;
-    color: rgba(255,255,255,0.4);
+    color: rgba(255, 255, 255, 0.4);
     text-align: center;
   }
 }
@@ -228,7 +238,7 @@ $radius: 12px;
     justify-content: space-between;
     padding: 0 24px;
     border-bottom: 1px solid $glass-border;
-    background: var(--bg-2, rgba(0, 0, 0, 0.2));
+    background: var(--bg-1);
     backdrop-filter: blur(10px);
     z-index: 10;
 
@@ -261,7 +271,7 @@ $radius: 12px;
           cursor: not-allowed;
         }
       }
-      
+
       // Icon-only buttons (compact)
       .mm-icon-btn {
         padding: 8px;
@@ -270,7 +280,7 @@ $radius: 12px;
         display: flex;
         align-items: center;
         justify-content: center;
-        
+
         &.mm-danger {
           &:hover:not(:disabled) {
             background: rgba(239, 68, 68, 0.1);
@@ -309,10 +319,10 @@ $radius: 12px;
     background-color: var(--bg-1);
     circle {
       fill: var(--color-text-dim) !important;
-      opacity: 0.2 !important; 
+      opacity: 0.2 !important;
     }
     path {
-      stroke: var(--color-text-dim) !important; 
+      stroke: var(--color-text-dim) !important;
     }
   }
 
@@ -321,7 +331,7 @@ $radius: 12px;
       background: #2a2a2a;
       border-bottom: 1px solid #444;
       fill: #fff;
-      
+
       &:hover {
         background: #333;
       }
@@ -343,19 +353,29 @@ $radius: 12px;
   text-align: center;
   transition: all 0.2s ease;
   position: relative;
-  
+
   // Font Sizes
-  &.text-sm { font-size: 0.8rem; }
-  &.text-md { font-size: 1rem; }
-  &.text-lg { font-size: 1.25rem; }
-  &.text-xl { font-size: 1.5rem; }
-  
+  &.text-sm {
+    font-size: 0.8rem;
+  }
+  &.text-md {
+    font-size: 1rem;
+  }
+  &.text-lg {
+    font-size: 1.25rem;
+  }
+  &.text-xl {
+    font-size: 1.5rem;
+  }
+
   // Animation
   animation: popIn 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
 
   &.selected {
     border-color: $primary;
-    box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.5), 0 8px 25px rgba(0, 0, 0, 0.4);
+    box-shadow:
+      0 0 0 2px rgba(59, 130, 246, 0.5),
+      0 8px 25px rgba(0, 0, 0, 0.4);
   }
 
   .glass-node-content {
@@ -365,7 +385,7 @@ $radius: 12px;
     justify-content: center;
     height: 100%;
     gap: 8px;
-    
+
     .glass-node-header {
       margin: 0;
       font-size: 1.2em;
@@ -387,17 +407,17 @@ $radius: 12px;
       border-radius: 8px;
       display: block;
     }
-    
+
     .glass-node-description {
-        font-size: 0.8rem;
-        color: rgba(255,255,255,0.7);
-        background: rgba(0,0,0,0.2);
-        padding: 6px 8px;
-        border-radius: 6px;
-        width: 100%;
-        text-align: left;
-        white-space: pre-wrap;
-        margin-top: 4px;
+      font-size: 0.8rem;
+      color: rgba(255, 255, 255, 0.7);
+      background: rgba(0, 0, 0, 0.2);
+      padding: 6px 8px;
+      border-radius: 6px;
+      width: 100%;
+      text-align: left;
+      white-space: pre-wrap;
+      margin-top: 4px;
     }
   }
 
@@ -430,10 +450,10 @@ $radius: 12px;
     border-radius: 20px;
     width: 420px;
     max-width: 90%;
-    box-shadow: 
-      0 25px 60px rgba(0,0,0,0.6),
-      0 0 0 1px rgba(255,255,255,0.05) inset,
-      0 1px 0 rgba(255,255,255,0.1) inset;
+    box-shadow:
+      0 25px 60px rgba(0, 0, 0, 0.6),
+      0 0 0 1px rgba(255, 255, 255, 0.05) inset,
+      0 1px 0 rgba(255, 255, 255, 0.1) inset;
     overflow: hidden;
     animation: popIn 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
     backdrop-filter: blur(20px);
@@ -444,13 +464,17 @@ $radius: 12px;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      background: linear-gradient(180deg, rgba(255,255,255,0.05) 0%, rgba(255,255,255,0.02) 100%);
+      background: linear-gradient(
+        180deg,
+        rgba(255, 255, 255, 0.05) 0%,
+        rgba(255, 255, 255, 0.02) 100%
+      );
 
       h3 {
         margin: 0;
         font-size: 1.2rem;
         font-weight: 600;
-        background: linear-gradient(135deg, #fff 0%, rgba(255,255,255,0.8) 100%);
+        background: linear-gradient(135deg, #fff 0%, rgba(255, 255, 255, 0.8) 100%);
         -webkit-background-clip: text;
         -webkit-text-fill-color: transparent;
         background-clip: text;
@@ -470,7 +494,7 @@ $radius: 12px;
         align-items: center;
         justify-content: center;
         transition: all 0.2s;
-        
+
         &:hover {
           background: rgba(255, 255, 255, 0.1);
           color: $text-main;
@@ -502,54 +526,54 @@ $radius: 12px;
             outline: none;
             border-color: $primary;
             background: rgba(0, 0, 0, 0.4);
-            box-shadow: 
+            box-shadow:
               0 0 0 3px rgba(59, 130, 246, 0.15),
               0 4px 12px rgba(59, 130, 246, 0.2);
           }
-          
+
           &::placeholder {
             color: rgba(255, 255, 255, 0.3);
           }
         }
-        
+
         textarea.mm-modal-input {
           resize: vertical;
           font-family: inherit;
         }
-        
+
         .mm-modal-type-picker {
-            display: flex;
-            flex-direction: column;
-            gap: 8px;
-            
-            label {
-                font-size: 0.85rem;
-                font-weight: 500;
-                color: rgba(255, 255, 255, 0.7);
-                letter-spacing: 0.3px;
+          display: flex;
+          flex-direction: column;
+          gap: 8px;
+
+          label {
+            font-size: 0.85rem;
+            font-weight: 500;
+            color: rgba(255, 255, 255, 0.7);
+            letter-spacing: 0.3px;
+          }
+
+          select {
+            padding: 10px 12px;
+            border-radius: 10px;
+            background: rgba(0, 0, 0, 0.3);
+            color: #fff;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            cursor: pointer;
+            transition: all 0.2s;
+
+            &:focus {
+              outline: none;
+              border-color: $primary;
+              background: rgba(0, 0, 0, 0.4);
+              box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15);
             }
-            
-            select {
-                padding: 10px 12px;
-                border-radius: 10px;
-                background: rgba(0, 0, 0, 0.3);
-                color: #fff;
-                border: 1px solid rgba(255, 255, 255, 0.1);
-                cursor: pointer;
-                transition: all 0.2s;
-                
-                &:focus {
-                  outline: none;
-                  border-color: $primary;
-                  background: rgba(0, 0, 0, 0.4);
-                  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15);
-                }
-                
-                option {
-                  background: #1a1a1a;
-                  color: #fff;
-                }
+
+            option {
+              background: #1a1a1a;
+              color: #fff;
             }
+          }
         }
 
         .mm-modal-color-picker {
@@ -583,19 +607,19 @@ $radius: 12px;
 
               &:hover {
                 transform: scale(1.15) translateY(-2px);
-                box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+                box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
               }
 
               &.selected {
                 transform: scale(1.2);
                 border-color: #fff;
-                box-shadow: 
+                box-shadow:
                   0 0 0 3px rgba(255, 255, 255, 0.3),
-                  0 6px 16px rgba(0,0,0,0.4);
+                  0 6px 16px rgba(0, 0, 0, 0.4);
               }
-              
+
               &.selected::after {
-                content: '✓';
+                content: "✓";
                 position: absolute;
                 top: 50%;
                 left: 50%;
@@ -603,7 +627,7 @@ $radius: 12px;
                 color: #fff;
                 font-size: 14px;
                 font-weight: bold;
-                text-shadow: 0 1px 2px rgba(0,0,0,0.5);
+                text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
               }
             }
           }
@@ -638,7 +662,7 @@ $radius: 12px;
                 transform: translateY(-1px);
                 box-shadow: 0 6px 16px rgba(59, 130, 246, 0.4);
               }
-              
+
               &:active {
                 transform: translateY(0);
               }
@@ -665,31 +689,31 @@ $radius: 12px;
 // Confirmation Modal Specific Styles
 .mm-confirm-modal {
   width: 380px;
-  
+
   .confirm-message {
     font-size: 0.95rem;
     color: rgba(255, 255, 255, 0.75);
     line-height: 1.5;
     margin: 0;
   }
-  
+
   .mm-modal-content {
     padding: 20px 24px 24px 24px;
   }
-  
+
   .mm-modal-actions {
     margin-top: 24px;
     padding-top: 0;
     border-top: none;
     gap: 8px;
-    
+
     button {
       flex: 1;
-      
+
       &.danger {
         background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
         box-shadow: 0 4px 12px rgba(239, 68, 68, 0.3);
-        
+
         &:hover {
           box-shadow: 0 6px 16px rgba(239, 68, 68, 0.4);
         }
@@ -699,7 +723,7 @@ $radius: 12px;
 }
 
 /* Light Mode Overrides for MindMap (NUCLEAR OPTION) */
-[data-theme='light'] {
+[data-theme="light"] {
   .mm-app,
   .mm-main,
   .mm-canvas-area,
@@ -708,66 +732,73 @@ $radius: 12px;
   .react-flow__pane,
   .mm-background,
   .react-flow-wrapper {
-      background: var(--bg-1) !important;
-      background-color: var(--bg-1) !important;
+    background: var(--bg-1) !important;
+    background-color: var(--bg-1) !important;
   }
 
   .react-flow__controls {
-      background: #ffffff;
-      border-color: #e2e8f0;
-      box-shadow: 0 4px 6px rgba(0,0,0,0.05);
-      
-      button {
-          border-bottom-color: #e2e8f0;
-          fill: #475569;
-          background: #f8fafc;
-          &:hover { background: #f1f5f9; }
-      }
-  }
-  
-  .glass-node {
-      background: #ffffff !important;
-      color: #0f172a !important;
-      border: 1px solid #e2e8f0 !important;
-      box-shadow: 0 4px 10px rgba(0,0,0,0.05) !important;
+    background: #ffffff;
+    border-color: #e2e8f0;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
 
-      .glass-node-header,
-      .glass-node-subheader,
-      .glass-node-text {
-          color: #0f172a !important;
+    button {
+      border-bottom-color: #e2e8f0;
+      fill: #475569;
+      background: #f8fafc;
+      &:hover {
+        background: #f1f5f9;
       }
-      
-      .glass-node-description {
-          background: #f1f5f9 !important;
-          color: #475569 !important;
-      }
-      
-      .glass-handle {
-          border-color: #ffffff !important; 
-      }
+    }
+  }
+
+  .glass-node {
+    background: #ffffff !important;
+    color: #0f172a !important;
+    border: 1px solid #e2e8f0 !important;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05) !important;
+
+    .glass-node-header,
+    .glass-node-subheader,
+    .glass-node-text {
+      color: #0f172a !important;
+    }
+
+    .glass-node-description {
+      background: #f1f5f9 !important;
+      color: #475569 !important;
+    }
+
+    .glass-handle {
+      border-color: #ffffff !important;
+    }
   }
 
   .mindmap-sidebar {
-     background: #ffffff !important;
-     border-left: 1px solid #e2e8f0 !important;
-     
-     h3, label, .mm-folder-name, button { color: #0f172a !important; }
-     
-     input, select, textarea {
-         background: #f8fafc !important;
-         border-color: #e2e8f0 !important;
-         color: #0f172a !important;
-     }
-     
-     .mm-sidebar-footer {
-         color: #94a3b8 !important;
-         border-top-color: #e2e8f0 !important;
-     }
+    background: #ffffff !important;
+    border-left: 1px solid #e2e8f0 !important;
 
-     .node-style-editor .color-picker .colors-grid .color-swatch {
-         border: 1px solid rgba(0,0,0,0.1);
-     }
+    h3,
+    label,
+    .mm-folder-name,
+    button {
+      color: #0f172a !important;
+    }
+
+    input,
+    select,
+    textarea {
+      background: #f8fafc !important;
+      border-color: #e2e8f0 !important;
+      color: #0f172a !important;
+    }
+
+    .mm-sidebar-footer {
+      color: #94a3b8 !important;
+      border-top-color: #e2e8f0 !important;
+    }
+
+    .node-style-editor .color-picker .colors-grid .color-swatch {
+      border: 1px solid rgba(0, 0, 0, 0.1);
+    }
   }
 }
-
-

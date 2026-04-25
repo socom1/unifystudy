@@ -65,8 +65,7 @@
   padding: 1rem;
   width: 320px;
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
-  -webkit-backdrop-filter: blur(10px);
-          backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
 }
 .global-player .player-content .player-header {
   display: flex;

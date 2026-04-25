@@ -7,10 +7,6 @@
   font-size: 0.85rem;
   color: var(--color-text);
   /* Scrollbar */
-  /* Grid Layout Definitions */
-  /* Table Header */
-  /* Group Header (e.g., "Today", "Next Week") */
-  /* Task Row */
 }
 .grouped-task-table::-webkit-scrollbar {
   width: 8px;
@@ -19,6 +15,9 @@
 .grouped-task-table::-webkit-scrollbar-thumb {
   background: rgba(255, 255, 255, 0.1);
   border-radius: 4px;
+}
+.grouped-task-table {
+  /* Grid Layout Definitions */
 }
 .grouped-task-table .table-header, .grouped-task-table .task-row {
   display: grid;
@@ -38,6 +37,9 @@
   grid-template-columns: 40px minmax(250px, 2fr) 130px 140px 120px 110px 100px 120px 120px 60px;
   align-items: center;
   border-bottom: 1px solid var(--glass-border, rgba(255, 255, 255, 0.05));
+}
+.grouped-task-table {
+  /* Table Header */
 }
 .grouped-task-table .table-header {
   position: sticky;
@@ -61,6 +63,9 @@
 }
 .grouped-task-table .table-header .th-cell:hover {
   background: rgba(255, 255, 255, 0.02);
+}
+.grouped-task-table {
+  /* Group Header (e.g., "Today", "Next Week") */
 }
 .grouped-task-table .group-header {
   display: flex;
@@ -96,12 +101,13 @@
   padding: 2px 6px;
   border-radius: 4px;
 }
+.grouped-task-table {
+  /* Task Row */
+}
 .grouped-task-table .task-row {
   background: transparent;
   transition: background 0.1s;
   height: 44px;
-  /* Column Specifics */
-  /* Colors and Variants */
 }
 .grouped-task-table .task-row:hover {
   background: rgba(255, 255, 255, 0.03);
@@ -135,6 +141,9 @@
   background: rgba(0, 0, 0, 0.2);
   border-radius: 4px;
   padding-left: 4px;
+}
+.grouped-task-table .task-row {
+  /* Column Specifics */
 }
 .grouped-task-table .task-row .col-title {
   font-weight: 500;
@@ -203,6 +212,9 @@
   display: inline-flex;
   align-items: center;
   gap: 6px;
+}
+.grouped-task-table .task-row {
+  /* Colors and Variants */
 }
 .grouped-task-table .task-row .status-badge.done {
   background: rgba(34, 197, 94, 0.15);

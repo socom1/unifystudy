@@ -16,8 +16,7 @@
   width: 100vw;
   height: 100vh;
   background: rgba(0, 0, 0, 0.6);
-  -webkit-backdrop-filter: blur(4px);
-          backdrop-filter: blur(4px);
+  backdrop-filter: blur(4px);
   z-index: 2000; /* High z-index to cover everything */
 }
 
@@ -26,7 +25,9 @@
   top: 50%;
   left: 50%;
   transform: translate(-50%, -50%);
-  background: var(--bg-2, #0f1516);
+  background: var(--glass-bg, rgba(22, 24, 27, 0.7));
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
   border: 1px solid var(--glass-border, rgba(255, 255, 255, 0.1));
   padding: 2rem;
   border-radius: 16px;
@@ -128,11 +129,13 @@
   font-family: inherit;
   font-size: 0.95rem;
   transition: border-color 0.2s;
-  /* Remove browser default styles */
 }
 .form-group input:focus, .form-group textarea:focus, .form-group select:focus {
   outline: none;
   border-color: var(--color-primary);
+}
+.form-group input, .form-group textarea, .form-group select {
+  /* Remove browser default styles */
 }
 .form-group input:disabled, .form-group textarea:disabled, .form-group select:disabled {
   opacity: 0.6;
@@ -164,18 +167,26 @@
   overflow-x: hidden;
   padding-top: 130px !important;
   /* Hide scrollbar for Chrome/Safari/Opera */
-  -ms-overflow-style: none; /* IE and Edge */
-  scrollbar-width: none; /* Firefox */
-  /* Empty State - Moved out of .decks-grid */
 }
 .flashcards-root::-webkit-scrollbar {
   display: none;
+}
+.flashcards-root {
+  -ms-overflow-style: none; /* IE and Edge */
+  scrollbar-width: none; /* Firefox */
 }
 .flashcards-root .flashcards-header {
   display: flex;
   justify-content: space-between;
   align-items: center;
   padding: 0 6rem 1rem 6rem; /* Added padding here */
+}
+@media (max-width: 768px) {
+  .flashcards-root .flashcards-header {
+    padding: 0 1.5rem 1rem 1.5rem;
+  }
+}
+.flashcards-root .flashcards-header {
   border-bottom: 1px solid var(--glass-border);
   margin-bottom: 1rem;
   flex-shrink: 0; /* Prevent header from shrinking */
@@ -206,9 +217,15 @@
 }
 .flashcards-root .flashcards-stats-hero {
   margin: 0 6rem 2rem 6rem;
+}
+@media (max-width: 768px) {
+  .flashcards-root .flashcards-stats-hero {
+    margin: 0 1.5rem 1.5rem 1.5rem;
+  }
+}
+.flashcards-root .flashcards-stats-hero {
   background: var(--glass-bg);
-  -webkit-backdrop-filter: blur(10px);
-          backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
   border: 1px solid var(--glass-border);
   border-radius: 24px;
   padding: 2rem;
@@ -252,6 +269,13 @@
   justify-content: space-between;
   align-items: center;
   padding: 0 6rem;
+}
+@media (max-width: 768px) {
+  .flashcards-root .dashboard-header {
+    padding: 0 1.5rem;
+  }
+}
+.flashcards-root .dashboard-header {
   margin-bottom: 1.5rem;
 }
 .flashcards-root .dashboard-header h2 {
@@ -285,21 +309,18 @@
   gap: 2.5rem; /* Increased gap for breathing room */
   overflow: visible; /* Ensure it expands parent logic */
   padding: 1rem 6rem 3rem 6rem;
-  margin-top: auto;
-  width: 100%;
-  /* ... rest of .decks-grid closing ... */
 }
 @media (max-width: 768px) {
   .flashcards-root .decks-grid {
     grid-template-columns: 1fr;
     gap: 1.5rem;
+    padding: 1rem 1.5rem 6rem 1.5rem; /* Reduced padding on mobile */
   }
 }
 .flashcards-root .decks-grid .deck-card {
   background: var(--bg-2); /* Darker base for contrast */
   background: linear-gradient(145deg, rgba(255, 255, 255, 0.03) 0%, rgba(255, 255, 255, 0.01) 100%);
-  -webkit-backdrop-filter: blur(12px);
-          backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
   border: 1px solid var(--glass-border);
   border-radius: 24px;
   padding: 2.5rem 2rem; /* Generous padding */
@@ -467,6 +488,14 @@
   cursor: not-allowed;
   opacity: 0.5;
   border: 1px solid var(--glass-border);
+}
+.flashcards-root .decks-grid {
+  margin-top: auto;
+  width: 100%;
+  /* ... rest of .decks-grid closing ... */
+}
+.flashcards-root {
+  /* Empty State - Moved out of .decks-grid */
 }
 .flashcards-root .empty-state {
   text-align: center;

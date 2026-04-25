@@ -5,8 +5,7 @@
   background: var(--bg-1);
   position: relative;
   overflow-y: auto;
-  /* Profile Modal Styles */
-  /* Avatar Placeholder */
+  overflow-x: hidden; /* Prevent background glow from causing scroll */
 }
 @media (max-width: 1082px) {
   .leaderboard-root {
@@ -62,16 +61,14 @@
   padding: 0.4rem;
   border-radius: 16px;
   border: 1px solid rgba(255, 255, 255, 0.05);
-  -webkit-backdrop-filter: blur(20px);
-          backdrop-filter: blur(20px);
+  backdrop-filter: blur(20px);
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
 }
 .leaderboard-root .lb-header .lb-tabs.secondary {
   background: transparent;
   border: none;
   box-shadow: none;
-  -webkit-backdrop-filter: none;
-          backdrop-filter: none;
+  backdrop-filter: none;
 }
 .leaderboard-root .lb-header .lb-tabs.secondary button {
   font-size: 0.9rem;
@@ -130,8 +127,7 @@
   background: rgba(30, 30, 30, 0.4);
   border: 1px solid rgba(255, 255, 255, 0.05);
   border-radius: 16px;
-  -webkit-backdrop-filter: blur(20px);
-          backdrop-filter: blur(20px);
+  backdrop-filter: blur(20px);
   cursor: pointer;
   transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
   position: relative;
@@ -230,16 +226,21 @@
   display: flex;
   flex-direction: column;
   gap: 0.4rem;
+  min-width: 0; /* Critical for flex child truncation */
 }
 .leaderboard-root .lb-list .lb-item .user-info .name-row {
   display: flex;
   align-items: center;
   gap: 0.8rem;
+  min-width: 0;
 }
 .leaderboard-root .lb-list .lb-item .user-info .name-row .name {
   font-size: 1.2rem;
   font-weight: 700;
   color: #fff;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 .leaderboard-root .lb-list .lb-item .user-info .name-row .user-tag {
   font-size: 0.75rem;
@@ -249,6 +250,8 @@
   color: var(--color-muted);
   border: 1px solid rgba(255, 255, 255, 0.1);
   font-weight: 600;
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 .leaderboard-root .lb-list .lb-item .user-info .tags {
   display: flex;
@@ -284,6 +287,9 @@
   white-space: nowrap;
   text-shadow: 0 0 20px rgba(var(--color-primary-rgb), 0.4);
 }
+.leaderboard-root {
+  /* Profile Modal Styles */
+}
 .leaderboard-root .profile-modal-overlay {
   position: fixed;
   top: 0;
@@ -291,8 +297,7 @@
   right: 0;
   bottom: 0;
   background: rgba(0, 0, 0, 0.8);
-  -webkit-backdrop-filter: blur(10px);
-          backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -404,6 +409,9 @@
 .leaderboard-root .profile-modal-card .close-btn:hover {
   background: rgba(255, 255, 255, 0.08);
   color: #fff;
+}
+.leaderboard-root {
+  /* Avatar Placeholder */
 }
 .leaderboard-root .avatar-placeholder-q {
   width: 100%;

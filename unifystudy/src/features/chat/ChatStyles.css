@@ -1,3 +1,159 @@
+/* src/styles/_shared.scss */
+/* --- Glassmorphism Utils --- */
+.glass-panel {
+  background: var(--glass-bg);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-shadow);
+}
+
+/* --- Reusable Modal Styles --- */
+.modal-backdrop {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(4px);
+  z-index: 2000; /* High z-index to cover everything */
+}
+
+.modal-container {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: var(--glass-bg, rgba(22, 24, 27, 0.7));
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--glass-border, rgba(255, 255, 255, 0.1));
+  padding: 2rem;
+  border-radius: 16px;
+  width: 90%;
+  max-width: 500px;
+  z-index: 2001; /* Higher than backdrop */
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6);
+  color: var(--color-text, #fff);
+  max-height: 90vh;
+  overflow-y: auto;
+}
+.modal-container .modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.5rem;
+}
+.modal-container .modal-header h3 {
+  margin: 0;
+  font-size: 1.3rem;
+  font-weight: 600;
+  color: var(--color-text, #fff);
+}
+.modal-container .modal-header .close-btn {
+  background: transparent;
+  border: none;
+  color: var(--color-muted);
+  cursor: pointer;
+  padding: 0.4rem;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s;
+}
+.modal-container .modal-header .close-btn:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: var(--color-text);
+}
+.modal-container .modal-body {
+  margin-bottom: 2rem;
+}
+.modal-container .modal-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 1rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--glass-border);
+}
+.modal-container .modal-footer button {
+  padding: 0.6rem 1.2rem;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+  border: none;
+  transition: all 0.2s;
+}
+.modal-container .modal-footer button.btn-secondary {
+  background: transparent;
+  color: var(--color-muted);
+}
+.modal-container .modal-footer button.btn-secondary:hover {
+  color: var(--color-text);
+  background: rgba(255, 255, 255, 0.05);
+}
+.modal-container .modal-footer button.btn-primary {
+  background: var(--color-primary);
+  color: var(--bg-1, #000);
+}
+.modal-container .modal-footer button.btn-primary:hover {
+  opacity: 0.9;
+}
+.modal-container .modal-footer button.btn-danger {
+  background: #ff4d4d;
+  color: #fff;
+}
+.modal-container .modal-footer button.btn-danger:hover {
+  background: #e04343;
+}
+
+/* --- Common Form Styles --- */
+.form-group {
+  margin-bottom: 1.25rem;
+}
+.form-group label {
+  display: block;
+  margin-bottom: 0.5rem;
+  color: var(--color-muted);
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+.form-group input, .form-group textarea, .form-group select {
+  width: 100%;
+  background: var(--bg-1);
+  border: 1px solid var(--glass-border);
+  padding: 0.8rem;
+  border-radius: 8px;
+  color: var(--color-text);
+  font-family: inherit;
+  font-size: 0.95rem;
+  transition: border-color 0.2s;
+}
+.form-group input:focus, .form-group textarea:focus, .form-group select:focus {
+  outline: none;
+  border-color: var(--color-primary);
+}
+.form-group input, .form-group textarea, .form-group select {
+  /* Remove browser default styles */
+}
+.form-group input:disabled, .form-group textarea:disabled, .form-group select:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+.form-group textarea {
+  resize: vertical;
+  min-height: 100px;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
 .chat-layout {
   display: flex;
   height: 100%;
@@ -9,7 +165,7 @@
 }
 .chat-layout .chat-sidebar {
   width: 260px;
-  background-color: var(--bg-2);
+  background-color: var(--bg-1);
   border-right: 1px solid var(--glass-border);
   display: flex;
   flex-direction: column;
@@ -30,7 +186,7 @@
   flex: 1;
   display: flex;
   align-items: center;
-  background: var(--bg-3);
+  background: var(--bg-1);
   border: 1px solid var(--glass-border);
   border-radius: 6px;
   padding: 4px 8px;
@@ -182,7 +338,7 @@
   flex: 1;
   display: flex;
   flex-direction: column;
-  background-color: var(--bg-2);
+  background-color: var(--bg-1);
   position: relative;
   min-width: 0;
   height: 100%;
@@ -262,15 +418,11 @@
 .chat-layout .chat-main .messages-area {
   flex: 1;
   overflow-y: hidden;
-  /* Let Virtuoso handle scrolling */
-  /* padding: 20px; REMOVED to put scrollbar on edge */
   display: flex;
   flex-direction: column;
-  /* gap: 16px; REMOVED - doesn't work with Virtuoso wrapper */
-  background: var(--bg-2);
+  background: var(--bg-1);
   position: relative;
   overscroll-behavior: none;
-  /* Ensure it contains the absolute children */
   /* Custom Scrollbar */
 }
 .chat-layout .chat-main .messages-area::-webkit-scrollbar {
@@ -600,7 +752,7 @@
   display: flex;
   align-items: center;
   gap: 12px;
-  background: var(--bg-2);
+  background: var(--bg-1);
   border: 1px solid var(--glass-border);
   border-radius: 8px;
   padding: 8px 12px;
@@ -695,7 +847,8 @@
 @media (max-width: 1082px) {
   .chat-layout {
     margin-top: 100px !important;
-    height: calc(100% - 100px) !important;
+    height: calc(100dvh - 100px) !important;
+    min-height: 0;
   }
   .chat-layout .chat-sidebar {
     position: absolute;
@@ -719,8 +872,7 @@
     height: 100%;
     background: rgba(0, 0, 0, 0.5);
     z-index: 99;
-    -webkit-backdrop-filter: blur(2px);
-            backdrop-filter: blur(2px);
+    backdrop-filter: blur(2px);
     animation: fadeIn 0.2s ease;
   }
   .chat-layout .chat-main .chat-header .mobile-menu-btn {
@@ -822,7 +974,6 @@
   width: 28px;
   height: 28px;
   transition: all 0.2s;
-  /* Ensure icons are sizeable */
 }
 .msg-actions button:hover {
   background: var(--bg-3);
@@ -831,6 +982,9 @@
 .msg-actions button.delete-btn:hover {
   background: rgba(239, 68, 68, 0.1);
   color: #ef4444;
+}
+.msg-actions button {
+  /* Ensure icons are sizeable */
 }
 .msg-actions button svg {
   width: 16px;
@@ -1137,11 +1291,13 @@
   background: var(--bg-3);
   color: var(--color-text);
   border: 1px solid transparent;
-  /* Avatar Wrapper */
 }
 .user-picker-modal .user-item:hover {
   background: var(--bg-1);
   border-color: var(--color-primary);
+}
+.user-picker-modal .user-item {
+  /* Avatar Wrapper */
 }
 .user-picker-modal .user-item .picker-avatar {
   margin-right: 16px;
@@ -1170,8 +1326,7 @@
   right: 0;
   bottom: 0;
   background: rgba(0, 0, 0, 0.7);
-  -webkit-backdrop-filter: blur(4px);
-          backdrop-filter: blur(4px);
+  backdrop-filter: blur(4px);
   z-index: 1000;
   display: flex;
   align-items: center;

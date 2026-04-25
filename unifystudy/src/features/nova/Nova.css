@@ -76,8 +76,7 @@
   border-radius: 50px;
   color: var(--color-text);
   font-weight: 600;
-  -webkit-backdrop-filter: blur(10px);
-          backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
 }
 .nova-coming-soon .content-wrapper .status-pill svg {
   color: var(--color-warning);

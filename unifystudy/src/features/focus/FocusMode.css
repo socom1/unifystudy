@@ -141,15 +141,12 @@
   justify-content: center;
   flex-wrap: wrap; /* Allow wrapping */
   /* Override Pomodoro Styles for Zen Mode context */
-  /* Typography Polish */
-  /* Button Polish - Fix Overflow */
 }
 .pomodoro-wrapper-zen .timer {
   background: transparent !important; /* No box */
   border: none !important;
   box-shadow: none !important;
-  -webkit-backdrop-filter: none !important;
-          backdrop-filter: none !important;
+  backdrop-filter: none !important;
   padding: 0 !important; /* Remove padding to let it flow */
   width: 100%;
   max-width: 600px; /* Allow more width */
@@ -157,6 +154,9 @@
 }
 .pomodoro-wrapper-zen .timer::before {
   display: none !important; /* Remove glass highlight */
+}
+.pomodoro-wrapper-zen {
+  /* Typography Polish */
 }
 .pomodoro-wrapper-zen .timer__time {
   text-shadow: 0 0 30px rgba(255, 255, 255, 0.2); /* Soft glow */
@@ -175,6 +175,9 @@
   font-size: 0.7rem;
   color: rgba(255, 255, 255, 0.7);
   margin-bottom: 1.5rem; /* Spacing */
+}
+.pomodoro-wrapper-zen {
+  /* Button Polish - Fix Overflow */
 }
 .pomodoro-wrapper-zen .timer__controls {
   gap: 1rem;

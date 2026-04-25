@@ -1,4 +1,160 @@
 @charset "UTF-8";
+/* src/styles/_shared.scss */
+/* --- Glassmorphism Utils --- */
+.glass-panel {
+  background: var(--glass-bg);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-shadow);
+}
+
+/* --- Reusable Modal Styles --- */
+.modal-backdrop {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(4px);
+  z-index: 2000; /* High z-index to cover everything */
+}
+
+.modal-container {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: var(--glass-bg, rgba(22, 24, 27, 0.7));
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--glass-border, rgba(255, 255, 255, 0.1));
+  padding: 2rem;
+  border-radius: 16px;
+  width: 90%;
+  max-width: 500px;
+  z-index: 2001; /* Higher than backdrop */
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6);
+  color: var(--color-text, #fff);
+  max-height: 90vh;
+  overflow-y: auto;
+}
+.modal-container .modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.5rem;
+}
+.modal-container .modal-header h3 {
+  margin: 0;
+  font-size: 1.3rem;
+  font-weight: 600;
+  color: var(--color-text, #fff);
+}
+.modal-container .modal-header .close-btn {
+  background: transparent;
+  border: none;
+  color: var(--color-muted);
+  cursor: pointer;
+  padding: 0.4rem;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s;
+}
+.modal-container .modal-header .close-btn:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: var(--color-text);
+}
+.modal-container .modal-body {
+  margin-bottom: 2rem;
+}
+.modal-container .modal-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 1rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--glass-border);
+}
+.modal-container .modal-footer button {
+  padding: 0.6rem 1.2rem;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+  border: none;
+  transition: all 0.2s;
+}
+.modal-container .modal-footer button.btn-secondary {
+  background: transparent;
+  color: var(--color-muted);
+}
+.modal-container .modal-footer button.btn-secondary:hover {
+  color: var(--color-text);
+  background: rgba(255, 255, 255, 0.05);
+}
+.modal-container .modal-footer button.btn-primary {
+  background: var(--color-primary);
+  color: var(--bg-1, #000);
+}
+.modal-container .modal-footer button.btn-primary:hover {
+  opacity: 0.9;
+}
+.modal-container .modal-footer button.btn-danger {
+  background: #ff4d4d;
+  color: #fff;
+}
+.modal-container .modal-footer button.btn-danger:hover {
+  background: #e04343;
+}
+
+/* --- Common Form Styles --- */
+.form-group {
+  margin-bottom: 1.25rem;
+}
+.form-group label {
+  display: block;
+  margin-bottom: 0.5rem;
+  color: var(--color-muted);
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+.form-group input, .form-group textarea, .form-group select {
+  width: 100%;
+  background: var(--bg-1);
+  border: 1px solid var(--glass-border);
+  padding: 0.8rem;
+  border-radius: 8px;
+  color: var(--color-text);
+  font-family: inherit;
+  font-size: 0.95rem;
+  transition: border-color 0.2s;
+}
+.form-group input:focus, .form-group textarea:focus, .form-group select:focus {
+  outline: none;
+  border-color: var(--color-primary);
+}
+.form-group input, .form-group textarea, .form-group select {
+  /* Remove browser default styles */
+}
+.form-group input:disabled, .form-group textarea:disabled, .form-group select:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+.form-group textarea {
+  resize: vertical;
+  min-height: 100px;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
 @keyframes fadeIn {
   from {
     opacity: 0;
@@ -22,8 +178,10 @@
 .mm-app {
   display: flex;
   width: 100%;
-  height: 100%;
-  background-color: var(--bg-1, #121212);
+  height: 100vh;
+  padding-top: 100px;
+  box-sizing: border-box;
+  background-color: var(--bg-1);
   color: var(--color-text, #ffffff);
   font-family: "Inter", sans-serif;
   overflow: hidden;
@@ -31,13 +189,12 @@
 
 .mm-sidebar {
   width: 260px;
-  background: var(--bg-2, rgba(0, 0, 0, 0.2));
+  background: var(--bg-1);
   border-right: 1px solid var(--glass-border, rgba(255, 255, 255, 0.1));
   display: flex;
   flex-direction: column;
   padding: 16px;
-  -webkit-backdrop-filter: blur(10px);
-          backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
 }
 .mm-sidebar .mm-sidebar-top {
   margin-bottom: 20px;
@@ -198,9 +355,8 @@
   justify-content: space-between;
   padding: 0 24px;
   border-bottom: 1px solid var(--glass-border, rgba(255, 255, 255, 0.1));
-  background: var(--bg-2, rgba(0, 0, 0, 0.2));
-  -webkit-backdrop-filter: blur(10px);
-          backdrop-filter: blur(10px);
+  background: var(--bg-1);
+  backdrop-filter: blur(10px);
   z-index: 10;
 }
 .mm-main .mm-header h2 {
@@ -284,8 +440,7 @@
   padding: 8px 12px;
   border-radius: 12px;
   background: rgba(30, 30, 30, 0.6);
-  -webkit-backdrop-filter: blur(12px);
-          backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
   backdrop-filter: blur(12px);
   border: 1px solid rgba(255, 255, 255, 0.1);
   box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
@@ -294,7 +449,6 @@
   text-align: center;
   transition: all 0.2s ease;
   position: relative;
-  animation: popIn 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
 }
 .glass-node.text-sm {
   font-size: 0.8rem;
@@ -307,6 +461,9 @@
 }
 .glass-node.text-xl {
   font-size: 1.5rem;
+}
+.glass-node {
+  animation: popIn 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
 }
 .glass-node.selected {
   border-color: var(--color-primary, #3b82f6);
@@ -363,8 +520,7 @@
   right: 0;
   bottom: 0;
   background: rgba(0, 0, 0, 0.75);
-  -webkit-backdrop-filter: blur(8px);
-          backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -380,8 +536,7 @@
   box-shadow: 0 25px 60px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(255, 255, 255, 0.05) inset, 0 1px 0 rgba(255, 255, 255, 0.1) inset;
   overflow: hidden;
   animation: popIn 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-  -webkit-backdrop-filter: blur(20px);
-          backdrop-filter: blur(20px);
+  backdrop-filter: blur(20px);
 }
 .mm-modal-overlay .mm-modal .mm-modal-header {
   padding: 20px 24px;
@@ -652,10 +807,15 @@
   background: #ffffff !important;
   border-left: 1px solid #e2e8f0 !important;
 }
-[data-theme=light] .mindmap-sidebar h3, [data-theme=light] .mindmap-sidebar label, [data-theme=light] .mindmap-sidebar .mm-folder-name, [data-theme=light] .mindmap-sidebar button {
+[data-theme=light] .mindmap-sidebar h3,
+[data-theme=light] .mindmap-sidebar label,
+[data-theme=light] .mindmap-sidebar .mm-folder-name,
+[data-theme=light] .mindmap-sidebar button {
   color: #0f172a !important;
 }
-[data-theme=light] .mindmap-sidebar input, [data-theme=light] .mindmap-sidebar select, [data-theme=light] .mindmap-sidebar textarea {
+[data-theme=light] .mindmap-sidebar input,
+[data-theme=light] .mindmap-sidebar select,
+[data-theme=light] .mindmap-sidebar textarea {
   background: #f8fafc !important;
   border-color: #e2e8f0 !important;
   color: #0f172a !important;
@@ -666,11 +826,4 @@
 }
 [data-theme=light] .mindmap-sidebar .node-style-editor .color-picker .colors-grid .color-swatch {
   border: 1px solid rgba(0, 0, 0, 0.1);
-}
-
-@media (max-width: 1082px) {
-  .mm-app {
-    margin-top: 100px;
-    height: calc(100% - 100px); /* Adjust height to prevent scroll */
-  }
 }/*# sourceMappingURL=MindMap.css.map */

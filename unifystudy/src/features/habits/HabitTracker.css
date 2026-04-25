@@ -9,11 +9,6 @@
   color: var(--color-text);
   overflow-y: auto;
   overflow-x: hidden;
-  /* Header */
-  /* Grid Layout */
-  /* Habit Card */
-  /* Empty State */
-  /* Modal Styles */
 }
 @media (max-width: 1082px) {
   .habits-root {
@@ -21,6 +16,9 @@
     margin-top: 100px;
     height: calc(100% - 100px);
   }
+}
+.habits-root {
+  /* Header */
 }
 .habits-root .habits-header {
   display: flex;
@@ -34,9 +32,6 @@
   font-size: 2rem;
   font-weight: 800;
   margin: 0;
-  background: linear-gradient(135deg, #fff 0%, #a5a5a5 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
 }
 .habits-root .habits-header .header-left .date-badge {
   display: flex;
@@ -45,7 +40,7 @@
   color: var(--color-muted);
   font-size: 0.9rem;
   margin-top: 4px;
-  background: var(--bg-2);
+  background: var(--bg-1);
   padding: 4px 10px;
   border-radius: 20px;
   width: -moz-fit-content;
@@ -59,7 +54,7 @@
   flex-wrap: wrap;
 }
 .habits-root .habits-header .header-right .daily-stats-card {
-  background: var(--bg-2);
+  background: var(--bg-1);
   border: 1px solid var(--glass-border);
   padding: 10px 16px;
   border-radius: 12px;
@@ -118,14 +113,20 @@
   transform: translateY(-2px);
   box-shadow: 0 6px 16px rgba(var(--color-primary-rgb), 0.4);
 }
+.habits-root {
+  /* Grid Layout */
+}
 .habits-root .habits-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
   gap: 1.5rem;
   padding-bottom: 2rem;
 }
+.habits-root {
+  /* Habit Card */
+}
 .habits-root .habit-card {
-  background: var(--bg-2);
+  background: var(--bg-1);
   border: 1px solid var(--glass-border);
   border-radius: 16px;
   padding: 1.5rem;
@@ -142,7 +143,7 @@
   box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.3);
 }
 .habits-root .habit-card.completed {
-  background: linear-gradient(145deg, var(--bg-2), rgba(var(--color-primary-rgb), 0.05));
+  background: linear-gradient(145deg, var(--bg-1), rgba(var(--color-primary-rgb), 0.05));
   border-color: rgba(var(--color-primary-rgb), 0.3);
 }
 .habits-root .habit-card.not-due {
@@ -256,6 +257,9 @@
   background: var(--bg-1);
   border-radius: 12px;
 }
+.habits-root {
+  /* Empty State */
+}
 .habits-root .empty-state {
   grid-column: 1/-1;
   display: flex;
@@ -300,12 +304,14 @@
 .habits-root .empty-state button:hover {
   transform: scale(1.05);
 }
+.habits-root {
+  /* Modal Styles */
+}
 .habits-root .modal-overlay {
   position: fixed;
   inset: 0;
   background: rgba(0, 0, 0, 0.6);
-  -webkit-backdrop-filter: blur(4px);
-          backdrop-filter: blur(4px);
+  backdrop-filter: blur(4px);
   z-index: 1000;
   display: flex;
   align-items: center;

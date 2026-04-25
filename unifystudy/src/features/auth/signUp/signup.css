@@ -1,95 +1,174 @@
-/* src/landing/LandingPage.scss removed */
-:root {
-  --bg-1: #071019;
-  --panel: linear-gradient(
-    180deg,
-    rgba(255, 255, 255, 0.01),
-    rgba(255, 255, 255, 0.006)
-  );
-  --accent: #4b6c82;
-  --accent-2: #8fd2ff;
-  --muted: #9fb1bb;
-  --danger: #bf4040;
-  --glass-border: rgba(255, 255, 255, 0.04);
+@charset "UTF-8";
+/* Indigo 400 - Theme Purple */
+/* Indigo 500 */
+.terminal-auth-wrapper {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  width: 100vw;
+  background-color: #0d0d0d;
+  background-image: radial-gradient(#222 1px, transparent 1px), radial-gradient(#222 1px, transparent 1px);
+  background-size: 20px 20px;
+  background-position: 0 0, 10px 10px;
+  font-family: "Fira Code", monospace;
+  color: #e0e0e0;
+  padding: 1rem;
 }
 
-h1 {
-  color: var(--accent-2);
-  text-align: center;
-  font-size: 22px;
+.terminal-window {
+  width: 100%;
+  max-width: 800px; /* Wider for terminal layout */
+  background: rgba(18, 18, 18, 0.95);
+  border: 1px solid #333;
+  border-radius: 8px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+  overflow: hidden;
+  backdrop-filter: blur(10px);
 }
 
-/* Wider Desktop */
-.signup-container {
-  max-width: 580px; /* Widened further */
-  width: 95%;
-  margin: 4rem auto;
-  max-height: 90vh;
+.terminal-header {
+  height: 32px;
+  background: #1f1f1f;
+  border-bottom: 1px solid #333;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+.terminal-header .window-controls {
+  position: absolute;
+  left: 10px;
+  display: flex;
+  gap: 8px;
+}
+.terminal-header .window-controls .control {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+}
+.terminal-header .window-controls .control.red {
+  background: #ff5f56;
+}
+.terminal-header .window-controls .control.yellow {
+  background: #ffbd2e;
+}
+.terminal-header .window-controls .control.green {
+  background: #27c93f;
+}
+.terminal-header .terminal-title {
+  font-size: 0.8rem;
+  color: #888;
+  font-weight: 500;
 }
 
-/* Full Screen Mobile */
-@media (max-width: 600px) {
-  .signup-container {
-    max-width: 100%;
-    width: 100%;
-    height: 100vh;
-    max-height: none;
-    margin: 0;
-    border-radius: 0;
-    border: none;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    background: #0c1214; /* Solid background for mobile immersion */
-    box-shadow: none;
+.terminal-body {
+  padding: 2rem;
+  min-height: 400px;
+}
+
+.terminal-content-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2rem;
+}
+@media (max-width: 768px) {
+  .terminal-content-grid {
+    grid-template-columns: 1fr;
   }
-  .signup-title {
-    font-size: 2rem;
-    margin-bottom: 2rem;
-  }
-}
-.signup-title {
-  color: #fff;
-  font-size: 2.2rem;
-  font-weight: 700;
-  margin-bottom: 2.5rem;
-  text-align: center;
-  letter-spacing: -0.5px;
 }
 
+.terminal-branding {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  border-right: 1px solid #333;
+  padding-right: 2rem;
+}
+@media (max-width: 768px) {
+  .terminal-branding {
+    display: none; /* Hide ASCII art on mobile for space */
+  }
+}
+.terminal-branding .ascii-logo {
+  font-family: "Fira Code", monospace;
+  font-size: 0.7rem;
+  line-height: 1.2;
+  color: #818cf8;
+  margin-bottom: 2rem;
+  white-space: pre;
+}
+.terminal-branding .system-status p {
+  margin-bottom: 0.5rem;
+  font-size: 0.9rem;
+  color: #888;
+}
+.terminal-branding .system-status span {
+  font-weight: bold;
+}
+.terminal-branding .system-status span.status-ok {
+  color: #818cf8;
+}
+.terminal-branding .system-status span.status-ver {
+  color: #4facfe;
+}
+.terminal-branding .system-status span.status-enc {
+  color: #f093fb;
+}
+
+.terminal-form-section {
+  display: flex;
+  flex-direction: column;
+}
+
+.command-prompt {
+  font-family: "Fira Code", monospace;
+  margin-bottom: 1.5rem;
+  font-size: 1rem;
+}
+.command-prompt .prompt-user {
+  color: #27c93f;
+  font-weight: bold;
+}
+.command-prompt .prompt-symbol {
+  color: white;
+  margin: 0 8px;
+}
+.command-prompt .prompt-command {
+  color: #f0f0f0;
+}
+.command-prompt::after {
+  content: "▋";
+  display: inline-block;
+  margin-left: 5px;
+  animation: blink 1s infinite;
+  color: #818cf8;
+}
+
+@keyframes blink {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0;
+  }
+}
+/* FORM OVERRIDES FOR TERMINAL THEME */
 .signup-form {
   display: flex;
   flex-direction: column;
-  gap: 1.5rem; /* More breathing room */
-  /* Form Options (Checkbox/Forgot) */
-  /* Fixed Class Name Mismatch */
-}
-.signup-form .divider {
-  position: relative;
-  margin: 1.5rem 0;
-  text-align: center;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-  line-height: 0.1em;
-}
-.signup-form .divider span {
-  background: #0e1416; /* Match ~bg */
-  padding: 0 10px;
-  color: #9fb1bb;
-  font-size: 0.9rem;
-  font-weight: 500;
+  gap: 1rem;
 }
 .signup-form .form-group {
   display: flex;
   flex-direction: column;
-  gap: 0.6rem;
+  gap: 0.4rem;
 }
 .signup-form .form-group label {
-  color: #9fb1bb;
-  font-weight: 600;
   font-size: 0.8rem;
+  color: #888;
   text-transform: uppercase;
-  letter-spacing: 1px;
-  margin-left: 4px;
+  font-family: "Fira Code", monospace;
 }
 .signup-form .form-group .input-icon-wrapper {
   position: relative;
@@ -98,197 +177,144 @@ h1 {
 }
 .signup-form .form-group .input-icon-wrapper .input-icon {
   position: absolute;
-  left: 1.2rem;
-  color: #9fb1bb;
-  pointer-events: none;
-  z-index: 2;
+  left: 10px;
+  color: #666;
+  width: 16px;
 }
 .signup-form .form-group .input-icon-wrapper .password-toggle {
   position: absolute;
-  right: 1.2rem;
-  background: transparent;
+  right: 10px;
+  background: none;
   border: none;
-  color: #9fb1bb;
+  color: #666;
   cursor: pointer;
-  padding: 0;
-  display: flex;
-  transition: color 0.2s;
 }
 .signup-form .form-group .input-icon-wrapper .password-toggle:hover {
-  color: #8fd2ff;
+  color: #818cf8;
 }
 .signup-form .form-group .input-icon-wrapper input {
   width: 100%;
-  background: rgba(0, 0, 0, 0.25);
-  color: #fff;
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  padding: 1rem 1rem 1rem 3.5rem; /* Taller inputs */
-  border-radius: 12px;
-  font-size: 1rem;
-  transition: all 0.2s ease;
+  background: rgba(255, 255, 255, 0.05);
+  color: #818cf8; /* Matrix green text */
+  border: 1px solid #444;
+  padding: 0.75rem 0.75rem 0.75rem 2.2rem;
+  border-radius: 4px;
+  font-family: "Fira Code", monospace;
+  font-size: 0.9rem;
 }
 .signup-form .form-group .input-icon-wrapper input:focus {
   outline: none;
-  border-color: #8fd2ff;
-  background: rgba(0, 0, 0, 0.4);
-  box-shadow: 0 0 0 4px rgba(143, 210, 255, 0.1);
+  border-color: #818cf8;
+  box-shadow: 0 0 10px rgba(0, 255, 65, 0.1);
 }
-.signup-form .form-group .input-icon-wrapper input.input-error {
-  border-color: var(--danger);
+.signup-form .form-group .input-icon-wrapper input::-moz-placeholder {
+  color: #444;
+}
+.signup-form .form-group .input-icon-wrapper input::placeholder {
+  color: #444;
 }
 .signup-form .form-group .field-error {
-  color: var(--danger);
-  font-size: 0.85rem;
-  margin-left: 4px;
+  color: #ff5f56;
+  font-size: 0.75rem;
 }
 .signup-form .form-options {
   display: flex;
   justify-content: space-between;
-  align-items: center;
-  font-size: 0.9rem;
-  color: #9fb1bb;
-}
-.signup-form .form-options .checkbox-label {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  cursor: pointer;
-}
-.signup-form .form-options .checkbox-label input[type=checkbox] {
-  accent-color: #4b6c82;
-  width: 16px;
-  height: 16px;
+  font-size: 0.8rem;
+  color: #888;
 }
 .signup-form .form-options .forgot-password {
   background: none;
   border: none;
-  color: #8fd2ff;
+  color: #888;
   cursor: pointer;
-  font-size: 0.9rem;
-  padding: 0;
 }
 .signup-form .form-options .forgot-password:hover {
+  color: white;
   text-decoration: underline;
 }
-.signup-form button.submit-btn {
-  background: linear-gradient(135deg, #4b6c82, rgb(56.3414634146, 81.1317073171, 97.6585365854));
-  color: #fff;
-  font-weight: 600;
-  border: none;
-  padding: 1rem;
-  border-radius: 12px;
+.signup-form .form-options .checkbox-label {
+  display: flex;
+  gap: 6px;
   cursor: pointer;
-  transition: all 0.2s;
-  font-size: 1.05rem;
-  margin-top: 0.5rem;
-  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+.signup-form .form-options .checkbox-label input {
+  accent-color: #818cf8;
+}
+.signup-form button.submit-btn {
+  background: #818cf8;
+  color: black;
+  font-family: "Fira Code", monospace;
+  font-weight: bold;
+  border: none;
+  padding: 0.8rem;
+  border-radius: 4px;
+  cursor: pointer;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-top: 1rem;
 }
 .signup-form button.submit-btn:hover {
-  transform: translateY(-2px);
-  filter: brightness(1.1);
-  box-shadow: 0 8px 25px rgba(75, 108, 130, 0.4);
+  background: rgb(177.3157894737, 184.0977443609, 250.6842105263);
+  box-shadow: 0 0 15px rgba(0, 255, 65, 0.4);
 }
-.signup-form button.submit-btn:disabled {
-  opacity: 0.7;
-  cursor: not-allowed;
+.signup-form .divider {
+  text-align: center;
+  margin: 0.5rem 0;
+}
+.signup-form .divider span {
+  background: rgba(18, 18, 18, 0.95);
+  padding: 0 10px;
+  color: #444;
+  font-size: 0.7rem;
+}
+.signup-form .divider {
+  position: relative;
+}
+.signup-form .divider::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: #333;
+  z-index: -1;
 }
 .signup-form .google-btn {
-  background: #fff;
-  color: #333; /* Dark text for contrast on white */
-  padding: 0.9rem;
-  border-radius: 12px;
+  background: transparent;
+  border: 1px solid #444;
+  color: #ccc;
+  font-family: "Fira Code", monospace;
+  padding: 0.7rem;
+  border-radius: 4px;
   display: flex;
-  align-items: center;
   justify-content: center;
-  gap: 1rem;
-  font-weight: 600;
-  font-size: 1rem;
-  border: none;
+  align-items: center;
+  gap: 10px;
   cursor: pointer;
-  transition: all 0.2s;
 }
 .signup-form .google-btn:hover {
-  background: #f0f0f0;
-  transform: translateY(-2px);
+  border-color: #818cf8;
+  color: white;
 }
 .signup-form .google-btn img {
-  width: 22px;
-  height: 22px;
+  width: 16px;
 }
 .signup-form .toggle-mode {
-  color: #9fb1bb;
   text-align: center;
-  font-size: 0.95rem;
-  margin-top: 1.5rem;
+  font-size: 0.8rem;
+  color: #666;
+  margin-top: 1rem;
 }
 .signup-form .toggle-mode button {
   background: none;
   border: none;
-  color: #8fd2ff;
+  color: #818cf8;
+  font-family: "Fira Code", monospace;
   cursor: pointer;
-  font-weight: 700;
-  font-size: 0.95rem;
-  margin-left: 0.5rem;
+  margin-left: 5px;
 }
 .signup-form .toggle-mode button:hover {
   text-decoration: underline;
-}
-
-/* Download Section Styling */
-.web-download-prompt {
-  margin-top: 2.5rem;
-  padding-top: 2rem;
-  border-top: 1px solid rgba(255, 255, 255, 0.1);
-  text-align: center;
-}
-.web-download-prompt p {
-  color: #9fb1bb;
-  margin-bottom: 1.5rem;
-  font-size: 0.95rem;
-}
-.web-download-prompt .download-buttons {
-  display: flex;
-  justify-content: center;
-  gap: 1rem;
-}
-.web-download-prompt .download-link {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  padding: 10px 20px;
-  background: rgba(255, 255, 255, 0.05); /* Glass */
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  border-radius: 12px;
-  color: #e8f3f7;
-  text-decoration: none;
-  font-weight: 500;
-  transition: all 0.2s;
-}
-.web-download-prompt .download-link:hover {
-  background: rgba(255, 255, 255, 0.1);
-  transform: translateY(-2px);
-  border-color: rgba(255, 255, 255, 0.2);
-}
-
-@media (max-width: 600px) {
-  .signup-container {
-    max-width: 100%;
-    width: 100%;
-    height: 100vh;
-    max-height: none;
-    margin: 0;
-    border-radius: 0;
-    border: none;
-    /* Flex to center content vertically on mobile */
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    padding: 2rem;
-    background: #0c1214; /* Fallback */
-    background: radial-gradient(circle at center, #151e21 0%, #0c1214 100%);
-  }
-  .signup-title {
-    font-size: 2rem;
-    margin-top: 0;
-  }
 }/*# sourceMappingURL=signup.css.map */

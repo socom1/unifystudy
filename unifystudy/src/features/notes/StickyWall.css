@@ -6,7 +6,6 @@
   display: flex;
   flex-direction: column;
   position: relative;
-  /* Sticky Note Styles */
 }
 .sticky-wall .floating-toolbar {
   position: absolute;
@@ -66,6 +65,9 @@
   padding: 10px 20px;
   border-radius: 20px;
   border: 1px solid var(--glass-border);
+}
+.sticky-wall {
+  /* Sticky Note Styles */
 }
 .sticky-wall .sticky-note {
   position: absolute;
@@ -209,11 +211,11 @@
   }
   .sticky-wall .sticky-note {
     padding: 15px;
-    /* Always show actions on mobile */
   }
   .sticky-wall .sticky-note .note-actions {
     opacity: 1;
   }
+  .sticky-wall .sticky-note { /* Always show actions on mobile */ }
   .sticky-wall .sticky-note .resize-handle {
     opacity: 1;
   }

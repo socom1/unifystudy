@@ -5,7 +5,6 @@
   width: 100%;
   background: var(--bg-1);
   position: relative;
-  /* Tiptap Editor Styles */
 }
 .collaborative-editor-container .editor-toolbar {
   display: flex;
@@ -80,13 +79,14 @@
   cursor: text;
   position: relative;
 }
+.collaborative-editor-container {
+  /* Tiptap Editor Styles */
+}
 .collaborative-editor-container .ProseMirror {
   outline: none;
   padding: 48px 56px;
   min-height: 100%;
   color: var(--color-text);
-  /* Collab Cursors */
-  /* Render the username above the caret */
 }
 .collaborative-editor-container .ProseMirror h1 {
   font-size: 2em;
@@ -139,6 +139,9 @@
   font-family: monospace;
   font-size: 0.9em;
 }
+.collaborative-editor-container .ProseMirror {
+  /* Collab Cursors */
+}
 .collaborative-editor-container .ProseMirror .collaboration-cursor__caret {
   position: relative;
   margin-left: -1px;
@@ -147,6 +150,9 @@
   border-right: 1px solid var(--color-text);
   word-break: normal;
   pointer-events: none;
+}
+.collaborative-editor-container .ProseMirror {
+  /* Render the username above the caret */
 }
 .collaborative-editor-container .ProseMirror .collaboration-cursor__label {
   position: absolute;
