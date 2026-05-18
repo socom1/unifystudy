@@ -1,4 +1,4 @@
-import { ref, onValue, off, update, push, runTransaction } from 'firebase/database';
+import { ref, onValue, off, update, push, runTransaction } from "@/services/offline/safeDatabase";
 import { db } from './firebaseConfig';
 import { checkAchievements, getAchievementById } from "@/utils/achievements";
 

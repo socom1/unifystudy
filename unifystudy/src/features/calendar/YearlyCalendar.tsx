@@ -4,7 +4,7 @@ import { useLocation } from 'react-router-dom';
 import { ChevronLeft, ChevronRight, Plus, X, Clock, Calendar as CalendarIcon, Sparkles, Edit2, Trash2, CheckCircle } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { db, auth } from '@/services/firebaseConfig';
-import { ref, onValue } from 'firebase/database';
+import { ref, onValue } from "@/services/offline/safeDatabase";
 import { useTodo } from '../todo/hooks/useTodo';
 import './YearlyCalendar.scss';
 

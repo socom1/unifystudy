@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { db } from '@/services/firebaseConfig';
-import { ref, onValue, set, runTransaction } from 'firebase/database';
+import { ref, onValue, set, runTransaction } from "@/services/offline/safeDatabase";
 import { useGamification } from '@/context/GamificationContext';
 import { CheckCircle2, Zap, Clock, BookOpen, Target, Gift } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';

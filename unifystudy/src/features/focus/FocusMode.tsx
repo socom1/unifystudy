@@ -4,7 +4,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { Maximize2, Minimize2, X, Music, Volume2, VolumeX, Wind, CloudRain, Coffee } from 'lucide-react';
 import './FocusMode.scss';
 
-import Pomodoro from '../pomodoro/Pomdoro';
+import Pomodoro from '../pomodoro/Pomodoro';
 
 const AUDIO_URLS = {
     rain: 'https://cdn.pixabay.com/download/audio/2022/05/13/audio_257112181f.mp3?filename=rain-and-thunder-16705.mp3',

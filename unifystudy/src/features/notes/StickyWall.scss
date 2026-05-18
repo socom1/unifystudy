@@ -78,6 +78,12 @@
     border-radius: 2px; /* Less rounded for sticky note feel */
     padding: 20px;
     color: var(--color-text);
+    /* Suppress the browser's native double-tap-to-zoom on touch devices
+       so single/double clicks register without a 300ms delay and zoom
+       gestures don't fight with the drag handle. */
+    touch-action: manipulation;
+    -webkit-user-select: none;
+    user-select: none;
     /* Deep shadow for lift */
     box-shadow: 
       0 1px 1px rgba(0,0,0,0.1), 
@@ -196,11 +202,14 @@
       position: absolute;
       bottom: 0;
       right: 0;
-      width: 20px;
-      height: 20px;
+      width: 28px;
+      height: 28px;
       cursor: nwse-resize;
       z-index: 30;
       opacity: 0;
+      /* Prevent the browser from claiming the gesture for panning so
+         our pointer-event-driven resize logic can fire on touch. */
+      touch-action: none;
 
       &::after {
         content: '';
@@ -227,16 +236,33 @@
       top: 10px;
       width: 90%;
       justify-content: space-between;
-      
+
       h1 { font-size: 16px; }
-      button { font-size: 12px; padding: 6px 12px; }
+      button { font-size: 12px; padding: 8px 14px; min-height: 36px; }
     }
 
     .sticky-note {
       padding: 15px;
-      
-      .note-actions { opacity: 1; } /* Always show actions on mobile */
-      .resize-handle { opacity: 1; }
+
+      /* Always show interactive affordances on touch — there's no hover. */
+      .note-actions { opacity: 1; }
+      .resize-handle { opacity: 1; width: 36px; height: 36px; }
+
+      /* Drag handle must stretch to a proper tap target. */
+      .note-header { height: 44px; }
+
+      /* iOS/Android tap target minimum is ~44px; bump action buttons. */
+      .note-actions button {
+        width: 36px;
+        height: 36px;
+        font-size: 18px;
+      }
+
+      /* Color picker swatches are too small to tap accurately at 20px. */
+      .color-palette > div {
+        width: 32px !important;
+        height: 32px !important;
+      }
     }
   }
 }

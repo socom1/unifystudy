@@ -20,7 +20,7 @@ import {
   PinOff
 } from 'lucide-react';
 import { db } from "@/services/firebaseConfig";
-import { ref, onValue } from "firebase/database";
+import { ref, onValue } from "@/services/offline/safeDatabase";
 import { useUI } from "@/context/UIContext";
 import { useTimer } from "@/features/pomodoro/TimerContext";
 import './DailyStandup.scss';

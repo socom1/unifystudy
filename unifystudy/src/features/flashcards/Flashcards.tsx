@@ -2,7 +2,7 @@
 import React, { useState, useEffect, useCallback, useRef } from 'react';
 import './Flashcards.scss';
 import { db, auth } from '@/services/firebaseConfig';
-import { ref, onValue, push, set, remove, update } from 'firebase/database';
+import { ref, onValue, push, set, remove, update } from "@/services/offline/safeDatabase";
 import { toast } from 'sonner';
 import { AnkiScheduler, Card, CardType, Rating, DEFAULT_DECK_CONFIG } from "./ankiScheduler";
 import Modal from "@/components/common/Modal";
@@ -10,6 +10,7 @@ import { Trash2 } from "lucide-react";
 import { recordStudySession } from "@/services/leaderboardService";
 import { useGamification } from "@/context/GamificationContext";
 import { sanitizeHtml, sanitizeText } from "@/utils/sanitize";
+import { track } from "@/services/telemetry";
 
 const scheduler = new AnkiScheduler(DEFAULT_DECK_CONFIG);
 
@@ -207,6 +208,7 @@ export default function Flashcards() {
 
         const card = studyQueue[currentCardIndex];
         const nextCard = scheduler.answerCard(card, rating);
+        track("flashcard_reviewed", { rating });
 
         if (userId && activeDeck) {
             const updates = {

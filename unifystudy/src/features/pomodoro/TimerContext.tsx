@@ -5,6 +5,7 @@ import { toast } from 'sonner';
 import { recordStudySession } from '@/services/leaderboardService';
 import { auth } from "@/services/firebaseConfig";
 import { useGamification } from "@/context/GamificationContext";
+import { track } from "@/services/telemetry";
 
 const TimerContext = createContext();
 
@@ -233,7 +234,8 @@ export const TimerProvider = ({ children }) => {
       if (auth.currentUser) {
         try {
           const result = await recordStudySession(auth.currentUser.uid, durationMinutes, "pomodoro");
-          addXP(10, "Pomodoro Session"); 
+          addXP(10, "Pomodoro Session");
+          track("pomodoro_completed", { durationMinutes, earnedCoins: result.earnedCoins });
           
           if (result.earnedCoins > 0 && "Notification" in window && Notification.permission === "granted") {
              const achievementMsg = result.unlocked.length > 0 ? ` and unlocked ${result.unlocked.length} achievements!` : '!';

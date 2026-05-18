@@ -3,8 +3,9 @@ import React, { useState, useRef, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Folder, FileText, Link as LinkIcon, Plus, Search, Trash2, ExternalLink, Video, Image, ChevronRight, Upload, X } from 'lucide-react';
 import { db, storage } from "@/services/firebaseConfig";
-import { ref, onValue, push, remove } from 'firebase/database';
+import { ref, onValue, push, remove } from "@/services/offline/safeDatabase";
 import { ref as storageRef, uploadBytes, getDownloadURL, deleteObject } from 'firebase/storage';
+import { toast } from 'sonner';
 import './ResourceLibrary.scss';
 
 
@@ -129,16 +130,21 @@ const ResourceLibrary = ({ user }) => {
   };
   
   const handleDelete = async (res) => {
+      if (!user?.uid) return;
       if(!window.confirm(`Delete ${res.name}?`)) return;
-      
-      // Delete from DB
-      await remove(ref(db, `users/${user.uid}/resources/${res.id}`));
-      
-      // If it's a folder, recursively delete children (simplified: just list items)
-      // For now, orphaned children will remain hidden but in DB. A recursive delete function is better.
-      // We will just filter them out for now.
-      
-      // If file, delete from storage
+
+      // Delete from DB. Catch errors so the user sees a clear message
+      // instead of a silently-failed delete that still shows in the UI.
+      try {
+          await remove(ref(db, `users/${user.uid}/resources/${res.id}`));
+      } catch (e) {
+          console.error("Resource delete failed", e);
+          toast.error(`Failed to delete ${res.name}`);
+          return;
+      }
+
+      // If file, delete from storage. Storage failures are non-fatal —
+      // the DB row is gone, but log so we can clean orphans later.
       if (res.storagePath) {
           try {
               await deleteObject(storageRef(storage, res.storagePath));
@@ -146,6 +152,7 @@ const ResourceLibrary = ({ user }) => {
               console.warn("Storage delete failed", e);
           }
       }
+      toast.success(`${res.name} deleted`);
   };
 
   const filteredResources = resources.filter(res => {

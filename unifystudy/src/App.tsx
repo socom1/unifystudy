@@ -11,6 +11,18 @@ import NotificationManager from "./components/notifications/NotificationManager"
 
 import { Toaster } from "sonner";
 
+// Boot the offline sync engine before the app mounts: this drains any
+// writes that were queued during a previous offline session and starts
+// monitoring connectivity.
+import { startSyncEngine } from "@/services/offline";
+void startSyncEngine();
+
+// Pipe uncaught promise rejections into Sentry with an explicit handler.
+// (The Sentry SDK installs its own too; ours adds a dev console log so
+// silent rejections are visible during local testing.)
+import { installGlobalErrorReporting } from "@/services/telemetry";
+installGlobalErrorReporting();
+
 function App() {
   return (
     <Router>

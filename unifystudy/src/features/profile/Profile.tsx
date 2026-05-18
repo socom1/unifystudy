@@ -22,7 +22,7 @@ import {
   signOut as fbSignOut,
 
 } from "firebase/auth";
-import { ref as dbRef, update as dbUpdate, onValue } from "firebase/database";
+import { ref as dbRef, update as dbUpdate, onValue } from "@/services/offline/safeDatabase";
 import {
   ref as storageRef,
   uploadBytesResumable,

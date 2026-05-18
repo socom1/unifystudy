@@ -36,7 +36,7 @@ import { useAuth } from "@/context/AuthContext";
 import { useUI } from "@/context/UIContext";
 import { useNotification } from "@/context/NotificationContext";
 import { db } from "@/services/firebaseConfig";
-import { ref, onValue } from "firebase/database";
+import { ref, onValue } from "@/services/offline/safeDatabase";
 
 /* 
 // Props Removed - using Context

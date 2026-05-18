@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useMemo, memo, useCallback } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { db } from "@/services/firebaseConfig";
-import { ref, onValue, push, set, remove, update } from "firebase/database";
+import { ref, onValue, push, set, remove, update } from "@/services/offline/safeDatabase";
 import { Plus, Bell, BellOff, X, Trash2, Save, Wand2, Calendar as CalendarIcon, BookOpen, Dumbbell, Code, Coffee, Music, Briefcase, GraduationCap, LayoutList, MoreHorizontal } from "lucide-react";
 import Modal from "@/components/common/Modal"; 
 import { toast } from "sonner";

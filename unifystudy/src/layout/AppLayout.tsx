@@ -7,10 +7,10 @@ import { AnimatePresence, motion } from "framer-motion";
 const Dashboard = React.lazy(() => import("@/features/dashboard/Dashboard"));
 const SignUp = React.lazy(() => import("@/features/auth/signUp/SignUp"));
 const DesktopAuth = React.lazy(() => import("@/features/auth/DesktopAuth"));
-const Profile = React.lazy(() => import("@/features/profile/profile"));
+const Profile = React.lazy(() => import("@/features/profile/Profile"));
 const ResetPassword = React.lazy(() => import("@/features/auth/passwordreset/ResetPassword"));
-const TdlOVERALL = React.lazy(() => import("@/features/todo/tdlF"));
-const Pomodoro = React.lazy(() => import("@/features/pomodoro/Pomdoro"));
+const TodoPage = React.lazy(() => import("@/features/todo/TodoPage"));
+const Pomodoro = React.lazy(() => import("@/features/pomodoro/Pomodoro"));
 const MyTimetable = React.lazy(() => import("@/features/calendar/MyTimetable"));
 const GlobalPlayer = React.lazy(() => import("@/components/global/GlobalPlayer"));
 const StickyWall = React.lazy(() => import("@/features/notes/StickyWall"));
@@ -35,6 +35,7 @@ const FocusMode = React.lazy(() => import("@/features/focus/FocusMode"));
 const DailyStandup = React.lazy(() => import("@/features/standup/DailyStandup"));
 const OfflineIndicator = React.lazy(() => import("@/components/offline/OfflineIndicator"));
 const UpdateNotification = React.lazy(() => import("@/features/update/UpdateNotification"));
+const NotFoundPage = React.lazy(() => import("@/features/NotFound/NotFoundPage"));
 import { TimerProvider } from "@/features/pomodoro/TimerContext";
 import TimerWidget from "@/features/pomodoro/TimerWidget";
 import CommandPalette from "@/components/navigation/CommandPalette";
@@ -50,7 +51,7 @@ import ErrorBoundary from "@/components/common/ErrorBoundary";
 
 import { auth, db } from "@/services/firebaseConfig";
 
-import { ref, onValue } from "firebase/database";
+import { ref, onValue } from "@/services/offline/safeDatabase";
 import { useAuth } from "@/context/AuthContext";
 import { useUI } from "@/context/UIContext";
 
@@ -158,6 +159,37 @@ const AppLayout = () => {
         <div className={`main-content ${isNavCollapsed ? 'collapsed' : ''}`}>
           <AnimatePresence mode="wait">
             <Suspense fallback={<PageLoader message="Loading content..." />}>
+              {/* Route-scoped error boundary. The `key={location.pathname}`
+                  forces React to mount a fresh boundary on every
+                  navigation, so a crash on one page can't permanently
+                  stick — visiting any other route resets the state.
+                  The chrome (sidebar, command palette, timer widget) is
+                  outside this boundary so it stays usable even when a
+                  feature page throws. */}
+              <ErrorBoundary
+                key={location.pathname}
+                fallback={
+                  <div className="full-size scrollable" style={{
+                    display: 'flex', alignItems: 'center', justifyContent: 'center',
+                    flexDirection: 'column', textAlign: 'center', padding: '48px 24px',
+                  }}>
+                    <h2 style={{ fontSize: 24, marginBottom: 8 }}>This page hit an error</h2>
+                    <p style={{ color: 'var(--color-text-muted, #94a3b8)', marginBottom: 20 }}>
+                      The rest of the app is still working. Try a different page from the sidebar.
+                    </p>
+                    <button
+                      onClick={() => window.location.reload()}
+                      style={{
+                        padding: '10px 18px', borderRadius: 10, border: 'none',
+                        background: 'var(--color-primary, #6366f1)', color: 'white',
+                        fontWeight: 600, cursor: 'pointer',
+                      }}
+                    >
+                      Reload the app
+                    </button>
+                  </div>
+                }
+              >
               <Routes location={location} key={location.pathname}>
 
                 <Route path="/" element={<Navigate to="/dashboard" replace />} />
@@ -176,7 +208,7 @@ const AppLayout = () => {
 
                 <Route path="/todo" element={
                   <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.15 }} className="full-size">
-                    <TdlOVERALL />
+                    <TodoPage />
                   </motion.div>
                 } />
 
@@ -293,10 +325,17 @@ const AppLayout = () => {
                   </motion.div>
                 } />
 
-                {/* Catch all for authenticated users */}
-                <Route path="*" element={<Navigate to="/dashboard" replace />} />
+                {/* Catch all for authenticated users — show a friendly
+                    404 rather than silently redirecting, so users notice
+                    when a link is wrong. */}
+                <Route path="*" element={
+                  <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.15 }} className="full-size scrollable">
+                    <NotFoundPage />
+                  </motion.div>
+                } />
 
               </Routes>
+              </ErrorBoundary>
             </Suspense>
           </AnimatePresence>
 

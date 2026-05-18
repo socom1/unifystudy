@@ -1,5 +1,5 @@
 import React, { useEffect, useRef } from 'react';
-import { ref, get, onChildAdded, update, remove } from 'firebase/database';
+import { ref, get, onChildAdded, update, remove } from "@/services/offline/safeDatabase";
 import { db } from '@/services/firebaseConfig';
 import { User } from '@/types';
 

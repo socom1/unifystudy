@@ -8,10 +8,12 @@ import {
   remove,
   onValue,
   update,
-} from "firebase/database";
+} from "@/services/offline/safeDatabase";
 import { toast } from "sonner";
 import { useGamification } from "@/context/GamificationContext";
 import { sanitizeText } from "@/utils/sanitize";
+import { track } from "@/services/telemetry";
+import { useUndoableDelete } from "@/hooks/useUndoableDelete";
 
 // Types
 export type ChecklistItem = { id: string; text: string; completed: boolean };
@@ -60,6 +62,7 @@ export type Folder = {
 export function useTodo() {
   const [userId, setUserId] = useState<string | null>(null);
   const { addXP } = useGamification();
+  const softDelete = useUndoableDelete();
   
   // Data State
   const [foldersFlat, setFoldersFlat] = useState<Folder[]>([]);
@@ -241,6 +244,7 @@ export function useTodo() {
       try {
           const tasksRef = databaseRef(db, `users/${userId}/folders/${targetId}/tasks`);
           await push(tasksRef, newTask);
+          track("task_created", { hasDueDate: !!newTask.dueDate, hasTags: (newTask.tags?.length ?? 0) > 0 });
           toast.success("Task added");
       } catch (err) {
           console.error(err);
@@ -260,6 +264,7 @@ export function useTodo() {
            
            if (newStatus === 'done') {
                addXP(5, "Task Completed");
+               track("task_completed");
            }
       } catch (err) {
           toast.error("Failed to update status");
@@ -282,8 +287,10 @@ export function useTodo() {
 
   const deleteTask = async (taskId: string, folderId: string) => {
       if (!userId || !folderId) return;
-      await remove(databaseRef(db, `users/${userId}/folders/${folderId}/tasks/${taskId}`));
-      toast.success("Task deleted");
+      await softDelete({
+          reference: databaseRef(db, `users/${userId}/folders/${folderId}/tasks/${taskId}`),
+          label: "Task deleted",
+      });
   };
 
   const moveTask = async (taskId: string, sourceFolderId: string, targetFolderId: string) => {

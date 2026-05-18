@@ -16,6 +16,15 @@ export default defineConfig(({ command }) => ({
     VitePWA({
       registerType: 'autoUpdate',
       includeAssets: ['favicon.ico', 'apple-touch-icon.png'],
+      workbox: {
+        // Serve the cached SPA shell for any navigation request that
+        // can't reach the network — so the app boots offline once it's
+        // been visited at least once, and unknown URLs hit our in-app
+        // 404 instead of the browser's offline error page.
+        navigateFallback: 'index.html',
+        // Don't try to serve the fallback for asset URLs (JS/CSS/img).
+        navigateFallbackDenylist: [/^\/api\//, /\.[a-z0-9]+$/i],
+      },
       manifest: {
         name: 'UnifyStudy',
         short_name: 'UnifyStudy',

@@ -1,5 +1,5 @@
 import { db } from "@/services/firebaseConfig";
-import { push, ref, set, onValue } from "firebase/database";
+import { push, ref, set, onValue } from "@/services/offline/safeDatabase";
 
 // Types
 export interface NovaContext {

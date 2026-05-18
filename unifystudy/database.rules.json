@@ -46,9 +46,10 @@
           }
         },
         "notifications": {
-          ".write": "auth != null",
+          ".read": "$uid === auth.uid",
           "$notif_id": {
-             ".validate": "(!newData.exists()) || (newData.child('message').isString() && newData.child('message').val().length < 500)"
+            ".write": "auth != null && (!newData.exists() || newData.child('senderUid').val() === auth.uid || $uid === auth.uid)",
+            ".validate": "(!newData.exists()) || (newData.child('message').isString() && newData.child('message').val().length < 500 && newData.child('senderUid').isString())"
           }
         }
       }
@@ -57,15 +58,18 @@
       ".read": "auth != null",
       "$user_id": {
          ".write": "auth != null && $user_id === auth.uid",
-         ".validate": "newData.hasChildren(['username', 'xp']) && newData.child('username').isString() && newData.child('username').val().length < 100 && newData.child('xp').isNumber()"
+         ".validate": "newData.hasChildren(['username', 'xp']) && newData.child('username').isString() && newData.child('username').val().length < 100 && newData.child('xp').isNumber() && (!newData.child('settings/anonymousMode').exists() || newData.child('settings/anonymousMode').val() !== true || (newData.child('displayName').val() === 'Anonymous' && !newData.hasChild('photoURL')))",
+         "email": {
+            ".validate": false
+         }
       },
-      ".indexOn": ["username", "email", "xp"]
+      ".indexOn": ["username", "xp"]
     },
     "global_chat": {
       ".read": "auth != null",
       "$msg_id": {
-          ".write": "auth != null && (!data.exists() || data.child('userId').val() === auth.uid)",
-          ".validate": "newData.hasChildren(['text', 'userId', 'timestamp']) && newData.child('text').isString() && newData.child('text').val().length < 2000"
+          ".write": "auth != null && (!data.exists() || data.child('uid').val() === auth.uid) && (!newData.exists() || newData.child('uid').val() === auth.uid)",
+          ".validate": "newData.hasChildren(['text', 'uid', 'timestamp']) && newData.child('text').isString() && newData.child('text').val().length < 2000 && newData.child('timestamp').isNumber()"
       },
       ".indexOn": ["timestamp"]
     },
@@ -77,13 +81,21 @@
     },
     "channels": {
       "$channel_id": {
-        ".read": "root.child('projects').child($channel_id).child('members').child(auth.uid).exists()",
-        ".write": "root.child('projects').child($channel_id).child('members').child(auth.uid).exists()",
+        ".read": "data.child('metadata/participants').child(auth.uid).exists() || newData.child('metadata/participants').child(auth.uid).exists()",
+        ".write": "(!data.exists() && newData.child('metadata/participants').child(auth.uid).exists()) || data.child('metadata/participants').child(auth.uid).exists()",
         ".indexOn": ["timestamp"],
+        "metadata": {
+          "participants": {
+            "$other_uid": {
+              ".write": "auth.uid === $other_uid || root.child('channels').child($channel_id).child('metadata/createdBy').val() === auth.uid"
+            }
+          }
+        },
         "messages": {
            ".indexOn": ["timestamp"],
            "$msg_id": {
-              ".validate": "(!newData.exists()) || (newData.child('text').isString() && newData.child('text').val().length < 2000)"
+              ".write": "(!data.exists() || data.child('uid').val() === auth.uid) && (!newData.exists() || newData.child('uid').val() === auth.uid)",
+              ".validate": "(!newData.exists()) || (newData.hasChildren(['text', 'uid', 'timestamp']) && newData.child('text').isString() && newData.child('text').val().length < 2000)"
            }
         }
       }

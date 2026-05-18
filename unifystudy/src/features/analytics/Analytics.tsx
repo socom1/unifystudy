@@ -1,7 +1,7 @@
 // @ts-nocheck
 import React, { useState, useEffect, useMemo } from 'react';
 import { db, auth } from "@/services/firebaseConfig";
-import { ref, onValue } from 'firebase/database';
+import { ref, onValue } from "@/services/offline/safeDatabase";
 import { 
     LineChart, Line, BarChart, Bar, PieChart, Pie, Cell,
     XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer, RadarChart, PolarGrid, PolarAngleAxis, PolarRadiusAxis, Radar

@@ -7,7 +7,7 @@ import {
   Monitor, Save, X, Zap, Plus, X as XIcon, Calendar as CalendarIcon
 } from 'lucide-react';
 import { auth, db } from '@/services/firebaseConfig';
-import { ref, onValue, update } from 'firebase/database';
+import { ref, onValue, update } from "@/services/offline/safeDatabase";
 import {
   updatePassword,
   EmailAuthProvider,
@@ -126,6 +126,18 @@ export default function SettingsPage() {
       await update(ref(db, `users/${uid}/settings`), {
         notifications: settings.notifications,
         privacy: settings.privacy,
+      });
+
+      // Mirror anonymousMode into the public leaderboard entry so the
+      // displayed name/photo is sanitised before any other user can read
+      // it. The database rule below also enforces this server-side, so
+      // a malicious client can't bypass the check.
+      const isAnonymous = !!settings.privacy.anonymousMode;
+      await update(ref(db, `public_leaderboard/${uid}`), {
+        displayName: isAnonymous ? 'Anonymous' : (user?.displayName || 'Student'),
+        username: isAnonymous ? 'Anonymous' : (user?.displayName || user?.email?.split('@')[0] || 'Student'),
+        photoURL: isAnonymous ? null : (user?.photoURL || null),
+        settings: { anonymousMode: isAnonymous, showOnLeaderboard: !!settings.privacy.showOnLeaderboard },
       });
 
       setInitialSettings(settings); // Update initial settings to match current (clean state)

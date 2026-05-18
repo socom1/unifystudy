@@ -20,7 +20,7 @@ import {
   onChildAdded,
   update,
   startAt,
-} from "firebase/database";
+} from "@/services/offline/safeDatabase";
 import {
   ref as storageRef,
   uploadBytes,
@@ -62,6 +62,15 @@ import { toast } from "sonner";
 import VirtualMessageList from "./VirtualMessageList";
 import { sanitizeText } from "@/utils/sanitize";
 // I'll stick to PageLoader/EmptyState first.
+
+// ---------------------------------------------------------------------------
+// Shared constants. Named so the meaning is obvious at the call site and
+// the value is changeable in one place.
+// ---------------------------------------------------------------------------
+const EDIT_WINDOW_MS = 5 * 60 * 1000; // 5 minutes
+const DM_INVITE_THROTTLE_MS = 60 * 1000; // per-recipient cool-down
+const MESSAGE_MAX_LENGTH = 2000;
+const SUBJECT_CHANNEL_HISTORY = 200; // cap loaded history per subject
 
 const UserAvatar = ({ photoURL, displayName, avatarColor, className }) => {
   const [imgFailed, setImgFailed] = useState(false);
@@ -124,6 +133,18 @@ const Chat = () => {
   // Typing Indicators
   const [typingUsers, setTypingUsers] = useState([]);
   const typingTimeoutRef = useRef(null);
+
+  // Clear any pending typing timeout on unmount so it can't fire a
+  // setState (or a stale Firebase write) after the component is gone.
+  useEffect(() => {
+    return () => {
+      if (typingTimeoutRef.current) clearTimeout(typingTimeoutRef.current);
+    };
+  }, []);
+
+  // Per-recipient throttle for DM initiation so a single user can't
+  // flood another user's notifications by spamming `startDM`.
+  const lastDMSentRef = useRef<Record<string, number>>({});
 
   // Channels State
   const [activeChannel, setActiveChannel] = useState("global"); // 'global', 'math', 'science', or private ID
@@ -310,29 +331,51 @@ const Chat = () => {
 
   // Track logged-in user & settings
   useEffect(() => {
-    // const unsubscribe = auth.onAuthStateChanged((u) => { // Removed
-    //  setUser(u); // Removed
-      if (user) {
-        // Fetch settings
+      if (!user) {
+        setPrivateChannels([]);
+        setDirectMessages([]);
+        return;
+      }
 
-        const settingsRef = ref(db, `users/${user.uid}/settings`);
-        onValue(settingsRef, (snap) => {
-          const val = snap.val();
-          setAnonymousMode(val?.anonymousMode === true);
-          if (val?.customization?.avatarColor) {
-            setAvatarColor(val.customization.avatarColor);
+      // Track every Firebase subscription created in this effect so we
+      // can cancel them on unmount or user change. Without this, each
+      // channel-metadata listener leaks indefinitely; switching channels
+      // 10 times leaves ~50 zombie listeners chewing RAM and quota.
+      const unsubs: Array<() => void> = [];
+      // Listeners are keyed by channel id so a re-fired outer snapshot
+      // can replace stale per-channel listeners without leaking.
+      const perChannelUnsubs: Record<string, () => void> = {};
+
+      // Fetch settings
+      const settingsRef = ref(db, `users/${user.uid}/settings`);
+      const settingsUnsub = onValue(settingsRef, (snap) => {
+        const val = snap.val();
+        setAnonymousMode(val?.anonymousMode === true);
+        if (val?.customization?.avatarColor) {
+          setAvatarColor(val.customization.avatarColor);
+        }
+      });
+      unsubs.push(settingsUnsub);
+
+      // Fetch user's channels (Private & DMs)
+      const userChannelsRef = ref(db, `users/${user.uid}/channels`);
+      const channelsUnsub = onValue(userChannelsRef, (snap) => {
+        const channelIds = snap.val() ? Object.keys(snap.val()) : [];
+
+        // Tear down listeners for channels no longer in the user's list.
+        for (const cid of Object.keys(perChannelUnsubs)) {
+          if (!channelIds.includes(cid)) {
+            try { perChannelUnsubs[cid](); } catch {}
+            delete perChannelUnsubs[cid];
           }
-        });
+        }
 
-        // Fetch user's channels (Private & DMs)
-        const userChannelsRef = ref(db, `users/${user.uid}/channels`);
-        onValue(userChannelsRef, (snap) => {
-          const channelIds = snap.val() ? Object.keys(snap.val()) : [];
-          if (channelIds.length > 0) {
-            // Fetch details for each channel
-            channelIds.forEach((cid) => {
-              onValue(ref(db, `channels/${cid}/metadata`), (metaSnap) => {
-                if (metaSnap.exists()) {
+        if (channelIds.length > 0) {
+          channelIds.forEach((cid) => {
+            // Don't double-subscribe to a channel we're already watching.
+            if (perChannelUnsubs[cid]) return;
+            const metaUnsub = onValue(ref(db, `channels/${cid}/metadata`), (metaSnap) => {
+              if (metaSnap.exists()) {
                   const meta = metaSnap.val();
                   if (meta.type === "dm") {
                     // Find the other participant
@@ -377,15 +420,20 @@ const Chat = () => {
                   }
                 }
               });
+              perChannelUnsubs[cid] = metaUnsub;
             });
           }
         });
-      } else {
-        setPrivateChannels([]);
-        setDirectMessages([]);
-      }
-    // });
-    // return unsubscribe;
+        unsubs.push(channelsUnsub);
+
+      return () => {
+        for (const u of unsubs) {
+          try { u(); } catch {}
+        }
+        for (const u of Object.values(perChannelUnsubs)) {
+          try { u(); } catch {}
+        }
+      };
   }, [user]); // Depend on user from context
 
   // Fetch all users for DM picker
@@ -559,10 +607,17 @@ const Chat = () => {
   };
 
   const handleEdit = (msg) => {
-     // Check if < 5 mins
+     // Defence-in-depth: even though server rules forbid editing
+     // someone else's message, refuse to enter edit mode for it so the
+     // UI never even presents an option that will fail.
+     if (!user || msg.uid !== user.uid) {
+         toast.error("You can only edit your own messages.");
+         return;
+     }
+     // 5-minute edit window.
      const diff = Date.now() - msg.timestamp;
-     if (diff > 5 * 60 * 1000) {
-         toast.error("Message matches historical records and cannot be edited. (Limit: 5 mins)");
+     if (diff > EDIT_WINDOW_MS) {
+         toast.error("That message is older than 5 minutes and can no longer be edited.");
          return;
      }
      setEditingMessageId(msg.id);
@@ -592,6 +647,14 @@ const Chat = () => {
   };
 
   const handleDelete = async (msgId) => {
+      // Defence-in-depth ownership check. The server rule already gates
+      // deletes by uid, but blocking on the client keeps the request
+      // from being made at all and gives a clear error.
+      const target = messages.find((m) => m.id === msgId);
+      if (!target || !user || target.uid !== user.uid) {
+          toast.error("You can only delete your own messages.");
+          return;
+      }
       if(!window.confirm("Delete this message?")) return;
       let path = "global_chat";
       if (activeChannel !== "global" && !subjects.find((s) => s.id === activeChannel)) {
@@ -604,6 +667,7 @@ const Chat = () => {
           await set(ref(db, `${path}/${msgId}`), null);
       } catch(err) {
           console.error("Delete failed", err);
+          toast.error("Failed to delete message.");
       }
   };
 
@@ -667,7 +731,8 @@ const Chat = () => {
           }
       }
 
-      // Send Notifications
+      // Send Notifications. `senderUid` is required by the database
+      // rule so notification writes can be attributed and rate-limited.
       mentionedUsers.forEach(async (targetUser) => {
           const notifRef = push(ref(db, `users/${targetUser.uid}/notifications`));
           await set(notifRef, {
@@ -675,6 +740,7 @@ const Chat = () => {
               title: `New Mention in ${activeChannelName}`,
               message: `${messageData.displayName} mentioned you: "${newMessage}"`,
               channelId: activeChannel,
+              senderUid: user.uid,
               timestamp: serverTimestamp(),
               read: false,
               link: '/chat'
@@ -780,9 +846,15 @@ const Chat = () => {
   };
 
   const renderMessageText = useCallback((text) => {
-    if (!text) return null;
+    if (typeof text !== "string" || !text) return null;
+    // Defence in depth: sanitise on read as well as on write so a
+    // message inserted directly through the database (or any older
+    // message stored before sanitisation was applied) still renders
+    // safely. Hard-cap length to keep one bad row from breaking the
+    // whole virtualised list.
+    const safe = sanitizeText(text, MESSAGE_MAX_LENGTH) || "";
     // Simple regex for @mentions
-    const parts = text.split(/(@\w+(?:\s\w+)?)/g);
+    const parts = safe.split(/(@\w+(?:\s\w+)?)/g);
     return parts.map((part, i) => {
       if (part.startsWith("@")) {
         return <span key={i} className="mention-highlight">{part}</span>;
@@ -795,11 +867,29 @@ const Chat = () => {
     const file = e.target.files[0];
     if (!file || !user) return;
 
+    // Client-side guards. The Storage rules should also enforce a size
+    // ceiling and content-type allow-list — these checks just give the
+    // user instant feedback and avoid a wasted upload round-trip.
+    const MAX_UPLOAD_BYTES = 8 * 1024 * 1024; // 8 MB
+    const ALLOWED_TYPES = ["image/png", "image/jpeg", "image/webp", "image/gif"];
+    if (file.size > MAX_UPLOAD_BYTES) {
+      toast.error("That file is larger than 8 MB.");
+      return;
+    }
+    if (!ALLOWED_TYPES.includes(file.type)) {
+      toast.error("Only PNG, JPEG, WebP, or GIF images are allowed.");
+      return;
+    }
+
     try {
+      // Sanitise filename: strip path traversal and unusual characters
+      // so we never construct a storage key that escapes the channel
+      // upload folder.
+      const safeName = file.name.replace(/[^A-Za-z0-9._-]/g, "_").slice(-80);
       // Create storage ref
       const fileRef = storageRef(
         storage,
-        `chat_uploads/${activeChannel}/${Date.now()}_${file.name}`
+        `chat_uploads/${activeChannel}/${Date.now()}_${safeName}`
       );
 
       // Upload
@@ -874,6 +964,16 @@ const Chat = () => {
 
   const startDM = async (targetUser) => {
     if (!user) return;
+    if (!targetUser?.uid || targetUser.uid === user.uid) return;
+
+    // Per-recipient throttle: refuse repeated DM initiations to the
+    // same user inside DM_INVITE_THROTTLE_MS so a malicious user can't
+    // flood the target's notifications by spamming the picker.
+    const last = lastDMSentRef.current[targetUser.uid] ?? 0;
+    if (Date.now() - last < DM_INVITE_THROTTLE_MS) {
+      toast.error("Hold on — you just messaged that user.");
+      return;
+    }
 
     // Deterministic Channel ID
     const uid1 = user.uid < targetUser.uid ? user.uid : targetUser.uid;
@@ -881,6 +981,7 @@ const Chat = () => {
     const channelId = `dm_${uid1}_${uid2}`;
 
     try {
+      lastDMSentRef.current[targetUser.uid] = Date.now();
       // Check if exists (or just overwrite metadata, it's fine)
       await set(ref(db, `channels/${channelId}/metadata`), {
         type: "dm",

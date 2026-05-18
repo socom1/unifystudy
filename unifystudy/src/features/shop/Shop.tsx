@@ -2,7 +2,7 @@
 import { toast } from "sonner";
 import React, { useState, useEffect } from "react";
 import { db, auth } from "@/services/firebaseConfig";
-import { ref, onValue, update, runTransaction } from "firebase/database";
+import { ref, onValue, update, runTransaction } from "@/services/offline/safeDatabase";
 import { motion, AnimatePresence } from "framer-motion";
 import { useGamification } from "@/context/GamificationContext";
 import { THEMES } from "@/constants/themes";

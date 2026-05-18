@@ -2,7 +2,7 @@
 // @ts-nocheck
 import React, { useState, useEffect } from "react";
 import { db, auth } from "@/services/firebaseConfig";
-import { ref, onValue, push, set, remove, update } from "firebase/database";
+import { ref, onValue, push, set, remove, update } from "@/services/offline/safeDatabase";
 import { motion, AnimatePresence } from "framer-motion";
 import { useNavigate } from 'react-router-dom';
 import { useUI } from "@/context/UIContext"; // Import useUI

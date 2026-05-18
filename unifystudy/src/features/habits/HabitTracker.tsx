@@ -1,11 +1,13 @@
 // @ts-nocheck
 import React, { useState, useEffect } from 'react';
 import { db, auth } from "@/services/firebaseConfig";
-import { ref, onValue, push, set, remove, update } from 'firebase/database';
+import { ref, onValue, push, set, remove, update } from "@/services/offline/safeDatabase";
 import { Plus, Trash2, Check, Zap, Flame, Calendar as CalendarIcon, TrendingUp } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useGamification } from '@/context/GamificationContext';
 import { sanitizeText } from '@/utils/sanitize';
+import { track } from '@/services/telemetry';
+import { useUndoableDelete } from '@/hooks/useUndoableDelete';
 import './HabitTracker.scss';
 import { calculateCurrentStreak, getCompletionRate, isHabitDue, dateKey, FrequencyType } from './HabitUtils';
 
@@ -21,6 +23,7 @@ export default function HabitTracker() {
   const [customDays, setCustomDays] = useState<number[]>([]); // 0=Sun
   
   const { addXP } = useGamification();
+  const softDelete = useUndoableDelete();
 
   const COLORS = ['#ef4444', '#f59e0b', '#10b981', '#3b82f6', '#8b5cf6', '#ec4899', '#6366f1'];
   
@@ -86,8 +89,13 @@ export default function HabitTracker() {
   };
 
   const deleteHabit = async (id) => {
-      if(!confirm("Delete this habit forever?")) return;
-      await remove(ref(db, `users/${userId}/habits/${id}`));
+      // Undo-via-toast replaces the prior `confirm()` blocker: the
+      // delete still happens immediately, but a 5-second Undo button
+      // appears so accidental clicks are recoverable.
+      await softDelete({
+          reference: ref(db, `users/${userId}/habits/${id}`),
+          label: "Habit deleted",
+      });
   };
 
   const toggleToday = async (habitId) => {
@@ -106,7 +114,8 @@ export default function HabitTracker() {
       if (newStatus) {
          // Add XP if completed
          addXP(15, "Habit Completed");
-         
+         track("habit_checked", { habitId, frequency: habit.frequency });
+
          // Trigger local confetti or sound effect if we had one
       }
   };

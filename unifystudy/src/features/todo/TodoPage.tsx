@@ -9,9 +9,9 @@ import { TaskFilter } from './components/TaskFilter'; // Import Filter
 import { Search, LayoutGrid, List as ListIcon, Calendar as CalendarIcon, Plus } from 'lucide-react';
 import { toast } from 'sonner';
 import Modal from "@/components/common/Modal";
-import "./tdlF.scss";
+import "./TodoPage.scss";
 
-export default function TdlF() {
+export default function TodoPage() {
   const {
       folders,
       tasks,

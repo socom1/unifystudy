@@ -3,7 +3,7 @@ import React, { useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
 import { db } from "@/services/firebaseConfig";
-import { ref, onValue, push, set } from "firebase/database";
+import { ref, onValue, push, set } from "@/services/offline/safeDatabase";
 import {
   getAchievementById,
   ACHIEVEMENTS,

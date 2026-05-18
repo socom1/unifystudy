@@ -1,5 +1,5 @@
 import React, { createContext, useContext, useEffect, useState, ReactNode } from "react";
-import { ref, onValue, runTransaction, query, limitToLast, onChildAdded, DataSnapshot, Unsubscribe } from "firebase/database";
+import { ref, onValue, runTransaction, query, limitToLast, onChildAdded, DataSnapshot, Unsubscribe } from "@/services/offline/safeDatabase";
 import { auth, db } from "@/services/firebaseConfig";
 import { useAuth } from "./AuthContext";
 

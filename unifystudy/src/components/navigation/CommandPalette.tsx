@@ -4,7 +4,7 @@ import { useNavigate } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Search, Command, ArrowRight, Zap, BookOpen, CheckSquare, Settings, Calendar, Plus, StickyNote } from 'lucide-react';
 import { db } from "@/services/firebaseConfig";
-import { ref, push, get, query, limitToFirst } from 'firebase/database';
+import { ref, push, get, query, limitToFirst } from "@/services/offline/safeDatabase";
 import './CommandPalette.scss';
 
 export default function CommandPalette({ isOpen, onClose, user }) {

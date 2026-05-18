@@ -3,7 +3,7 @@ import React, { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useUI } from "@/context/UIContext";
 import { db } from "@/services/firebaseConfig";
-import { ref, onValue } from "firebase/database";
+import { ref, onValue } from "@/services/offline/safeDatabase";
 import { motion, AnimatePresence } from "framer-motion";
 import { X, Check, Send } from "lucide-react";
 

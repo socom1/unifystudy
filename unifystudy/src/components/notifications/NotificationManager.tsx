@@ -1,7 +1,7 @@
 import React, { useEffect, useRef } from 'react';
 import { useAuth } from '@/context/AuthContext';
 import { db } from '@/services/firebaseConfig';
-import { ref, onValue, query, orderByChild, startAt } from 'firebase/database';
+import { ref, onValue, query, orderByChild, startAt } from "@/services/offline/safeDatabase";
 import { toast } from 'sonner';
 
 export default function NotificationManager() {

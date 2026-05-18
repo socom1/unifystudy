@@ -1,6 +1,7 @@
 import React, { createContext, useContext, useState, useEffect } from 'react';
 import { db, auth } from '@/services/firebaseConfig';
-import { ref, onValue, runTransaction } from 'firebase/database';
+import { ref, onValue, incrementCounters } from "@/services/offline/safeDatabase";
+import { subscribePending } from '@/services/offline';
 import { toast } from 'sonner';
 import { syncUserToLeaderboard } from '@/services/leaderboardService';
 
@@ -31,11 +32,15 @@ const calculateLevel = (xp: number) => Math.floor(Math.sqrt(xp / 100)) || 1;
 const calculateXPForLevel = (level: number) => 100 * Math.pow(level, 2);
 
 export const GamificationProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
-    const [xp, setXp] = useState(0);
-    const [level, setLevel] = useState(1);
-    const [progress, setProgress] = useState(0);
+    // Server-confirmed values (from Firebase onValue).
+    const [serverXp, setServerXp] = useState(0);
     const [streak, setStreak] = useState(0);
     const [userId, setUserId] = useState<string | null>(null);
+
+    // Optimistic XP delta currently queued offline. The displayed XP is
+    // serverXp + pendingXp; once the sync engine flushes the increment op,
+    // pendingXp drops back to zero and serverXp catches up.
+    const [pendingXp, setPendingXp] = useState(0);
 
     // Listen to Auth
     useEffect(() => {
@@ -46,14 +51,12 @@ export const GamificationProvider: React.FC<{ children: React.ReactNode }> = ({ 
     // Listen to Stats
     useEffect(() => {
         if (!userId) {
-            setXp(0);
-            setLevel(1);
-            setProgress(0);
+            setServerXp(0);
             return;
         }
 
         const statsRef = ref(db, `users/${userId}/stats`);
-        
+
         // --- SYNC LEADERBOARD ---
         // Ensure public data matches private data on load
         syncUserToLeaderboard(userId);
@@ -62,62 +65,69 @@ export const GamificationProvider: React.FC<{ children: React.ReactNode }> = ({ 
             const data = snapshot.val();
             const currentXP = data?.xp || 0;
             const currentStreak = data?.currentStreak || 0;
-            console.log("[Gamification] onValue XP:", currentXP);
-            
-            setXp(currentXP);
+            setServerXp(currentXP);
             setStreak(currentStreak);
-            
-            const currentLevel = calculateLevel(currentXP);
-            setLevel(currentLevel);
-
-            // Calculate Progress to next level
-            const currentLevelBaseXP = calculateXPForLevel(currentLevel);
-            const nextLevelXP = calculateXPForLevel(currentLevel + 1);
-            const xpInCurrentLevel = currentXP - currentLevelBaseXP;
-            const xpNeededForNextLevel = nextLevelXP - currentLevelBaseXP;
-            
-            const prog = Math.min(100, Math.max(0, (xpInCurrentLevel / xpNeededForNextLevel) * 100));
-            setProgress(prog);
         });
 
         return () => unsub();
     }, [userId]);
 
+    // Subscribe to any pending offline XP deltas for this user.
+    useEffect(() => {
+        if (!userId) {
+            setPendingXp(0);
+            return;
+        }
+        const path = `users/${userId}/stats`;
+        return subscribePending(path, (deltas) => {
+            setPendingXp(deltas.xp ?? 0);
+        });
+    }, [userId]);
+
+    // Derived display values include any optimistic delta.
+    const xp = serverXp + pendingXp;
+    const level = calculateLevel(xp);
+    const currentLevelBaseXP = calculateXPForLevel(level);
+    const nextLevelXP = calculateXPForLevel(level + 1);
+    const xpInCurrentLevel = xp - currentLevelBaseXP;
+    const xpNeededForNextLevel = nextLevelXP - currentLevelBaseXP;
+    const progress = Math.min(
+        100,
+        Math.max(0, (xpInCurrentLevel / xpNeededForNextLevel) * 100)
+    );
+
     const addXP = async (amount: number, reason: string) => {
-        if (!userId) return;
+        if (!userId || amount === 0) return;
 
         const statsRef = ref(db, `users/${userId}/stats`);
-        
-        try {
-            await runTransaction(statsRef, (currentData) => {
-                if (currentData === null) {
-                    return { xp: amount }; // Initialize if null
-                }
-                const newXp = (currentData.xp || 0) + amount;
-                console.log("[Gamification] updated XP:", newXp);
-                return { ...currentData, xp: newXp };
-            });
-            
-            // Check for level up (client-side prediction for toast, actual state follows DB listener)
-            const oldLevel = calculateLevel(xp);
-            const newLevel = calculateLevel(xp + amount);
-            
-            if (newLevel > oldLevel) {
-                 toast.success(`Leveled Up! 🎉`, {
-                     description: `You reached Level ${newLevel}!`,
-                     duration: 5000,
-                 });
-            } else {
-                 toast.success(`+${amount} XP: ${reason}`, {
-                     duration: 2000,
-                     position: 'bottom-right',
-                     description: `Total: ${xp + amount} XP`
-                 });
-            }
 
+        // Level-up prediction uses the optimistic total so the toast fires
+        // even when offline.
+        const oldLevel = calculateLevel(xp);
+        const newLevel = calculateLevel(xp + amount);
+
+        try {
+            // Durable, offline-safe atomic counter increment. Resolves as
+            // soon as the op is persisted to IndexedDB; the actual write
+            // to Firebase happens immediately if online, or when the
+            // network returns.
+            await incrementCounters(statsRef, { xp: amount });
+
+            if (newLevel > oldLevel) {
+                toast.success(`Leveled Up! 🎉`, {
+                    description: `You reached Level ${newLevel}!`,
+                    duration: 5000,
+                });
+            } else {
+                toast.success(`+${amount} XP: ${reason}`, {
+                    duration: 2000,
+                    position: 'bottom-right',
+                    description: `Total: ${xp + amount} XP`
+                });
+            }
         } catch (error) {
-            console.error("Failed to specific XP", error);
-            toast.error("Failed to sync progress");
+            console.error("Failed to queue XP gain", error);
+            toast.error("Failed to record progress");
         }
     };
 

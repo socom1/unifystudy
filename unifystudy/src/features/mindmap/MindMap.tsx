@@ -76,7 +76,7 @@ const GlassNode = ({ data, selected }) => {
 // Storage utilities (Firebase)
 // -------------------
 import { db, auth } from "@/services/firebaseConfig";
-import { ref, onValue, set } from "firebase/database";
+import { ref, onValue, set } from "@/services/offline/safeDatabase";
 
 const defaultData = {
   folders: [

@@ -3,7 +3,7 @@ import React, { useState, useEffect } from "react";
 import { motion, AnimatePresence, useDragControls } from "framer-motion";
 import { useUI } from "@/context/UIContext";
 import { db } from "@/services/firebaseConfig";
-import { ref, onValue, set } from "firebase/database";
+import { ref, onValue, set } from "@/services/offline/safeDatabase";
 import { toast } from "sonner";
 import { X } from "lucide-react";
 import "./GlobalPlayer.scss";

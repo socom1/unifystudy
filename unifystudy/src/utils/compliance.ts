@@ -1,5 +1,5 @@
 import { auth, db } from "@/services/firebaseConfig";
-import { ref, get, set } from "firebase/database";
+import { ref, get, set } from "@/services/offline/safeDatabase";
 import { deleteUser } from "firebase/auth";
 
 /**
